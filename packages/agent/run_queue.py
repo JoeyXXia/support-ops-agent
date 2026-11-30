@@ -304,8 +304,11 @@ class ClaimedRunRepository(RunRepository):
     def __init__(self, queue, job):
         super().__init__(queue.engine)
         self.queue, self.job = queue, job
+        self.finished = False
 
     def save(self, record, context):
+        finished = record["status"] != "running"
         with timed("database.run_save"):
-            if not self.queue.save(self.job, record, finished=record["status"] != "running"):
+            if not self.queue.save(self.job, record, finished=finished):
                 raise LeaseLost
+        self.finished = finished

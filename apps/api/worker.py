@@ -46,7 +46,8 @@ async def process(queue, saver, job, lease_seconds, provider_factory):
             record = execution.result()
             # Handles an already settled record left by a trusted operator.
             # A normal graph has already atomically published and acknowledged it.
-            queue.save(job, record, finished=True)
+            if not repo.finished:
+                queue.save(job, record, finished=True)
         else:
             renew.result()
     except RunStop:

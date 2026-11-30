@@ -14,6 +14,7 @@ from sqlalchemy import text
 from support import ROOT, PostgreSQLCase
 
 from apps.api.main import app
+from apps.api.worker import process
 from packages.agent.persistence import RunRepository
 from packages.agent.run_queue import MAX_ATTEMPTS, RunQueue
 from packages.tools.schemas import AuthContext
@@ -112,6 +113,22 @@ class WorkerDatabaseTests(PostgreSQLCase):
 
         with patch.dict(os.environ, self.api_environment()):
             asyncio.run(verify())
+
+    def test_terminal_record_returned_without_save_still_releases_lease(self):
+        queue = RunQueue(self.engine)
+        repository = RunRepository(self.engine)
+        run_id = uuid4()
+        record = {"id": str(run_id), "question": "ws-alpha 429", "status": "completed"}
+        repository.create(record, OWNER, knowledge=False, product_version=None, enqueue=True)
+        job = queue.claim(15)
+        asyncio.run(process(queue, None, job, 15, None))
+        with self.engine.connect() as conn:
+            state = conn.execute(
+                text("SELECT job_pending, job_lease_id FROM agent_runs WHERE id=:id"),
+                {"id": run_id},
+            ).one()
+        self.assertEqual(tuple(state), (False, None))
+        self.assertEqual(repository.load(run_id, OWNER)["record"], record)
 
     def test_submit_then_api_restart_and_worker_process_restart(self):
         def state(run_id):
