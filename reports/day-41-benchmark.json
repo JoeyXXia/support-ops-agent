@@ -1,0 +1,1315 @@
+{
+  "day": 41,
+  "date_beijing": "2026-11-30",
+  "source_baseline": "d4e9f3190d870a38cdef64a66ef80e53049e0128",
+  "database": "pgvector/pgvector:0.8.7-pg17",
+  "docker_resources": {
+    "logical_cpus": 16,
+    "memory_bytes": 8248291328
+  },
+  "before": {
+    "git_sha": "37e8ec10a5de28f91cd66562694a079ec6c12d81",
+    "dirty": false,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "logical_cpus": 16,
+    "python": "3.12.14",
+    "transport": "in-process ASGI with real PostgreSQL",
+    "mode": "mock",
+    "live_model_requests": 0,
+    "worker_slots": 2,
+    "per_actor_limit": 5,
+    "global_queue_limit": 64,
+    "poll_interval_seconds": 0.1,
+    "scenarios": [
+      {
+        "scenario": "normal",
+        "client_concurrency": 1,
+        "requests": 20,
+        "completed": 20,
+        "errors": 0,
+        "error_rate": 0.0,
+        "states": {
+          "completed": 20
+        },
+        "reasons": {
+          "answer": 20
+        },
+        "submit": {
+          "p50_ms": 10.27,
+          "p95_ms": 27.61
+        },
+        "successful_completion": {
+          "p50_ms": 915.87,
+          "p95_ms": 976.95
+        },
+        "wall_seconds": 18.234,
+        "completed_per_second": 1.097,
+        "injected_faults": 0,
+        "observed_provider_429": 0,
+        "sql": {
+          "statements": 828,
+          "terminal_lease_checks": 40
+        },
+        "p95_small_sample": true,
+        "samples": [
+          {
+            "submit_ms": 64.65489999391139,
+            "completion_ms": 1038.4279999998398,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 14.278499991632998,
+            "completion_ms": 915.8691999909934,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 9.861700003966689,
+            "completion_ms": 922.956599999452,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 27.611800003796816,
+            "completion_ms": 889.4812999933492,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 10.312800004612654,
+            "completion_ms": 929.2136000003666,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 9.597399999620393,
+            "completion_ms": 890.1196999941021,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 10.742900019977242,
+            "completion_ms": 970.943599997554,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 10.180600016610697,
+            "completion_ms": 897.6493999944068,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 10.057700012112036,
+            "completion_ms": 976.9472000189126,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 9.830099996179342,
+            "completion_ms": 945.1506000186782,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 10.269499995047227,
+            "completion_ms": 926.2942999775987,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 10.511500004213303,
+            "completion_ms": 884.7678000165615,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 9.795499994652346,
+            "completion_ms": 945.894699980272,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 10.35950001096353,
+            "completion_ms": 943.0638000194449,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 11.093299981439486,
+            "completion_ms": 915.1600999757648,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 24.240999977337196,
+            "completion_ms": 835.5003999895416,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 8.650300005683675,
+            "completion_ms": 826.2589999940246,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 10.827799997059628,
+            "completion_ms": 807.4201999988873,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 9.539499995298684,
+            "completion_ms": 930.6749000097625,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 9.363300021504983,
+            "completion_ms": 841.4379000023473,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          }
+        ]
+      },
+      {
+        "scenario": "normal",
+        "client_concurrency": 5,
+        "requests": 20,
+        "completed": 20,
+        "errors": 0,
+        "error_rate": 0.0,
+        "states": {
+          "completed": 20
+        },
+        "reasons": {
+          "answer": 20
+        },
+        "submit": {
+          "p50_ms": 16.4,
+          "p95_ms": 72.41
+        },
+        "successful_completion": {
+          "p50_ms": 1794.25,
+          "p95_ms": 2435.2
+        },
+        "wall_seconds": 8.616,
+        "completed_per_second": 2.321,
+        "injected_faults": 0,
+        "observed_provider_429": 0,
+        "sql": {
+          "statements": 837,
+          "terminal_lease_checks": 40
+        },
+        "p95_small_sample": true,
+        "samples": [
+          {
+            "submit_ms": 72.39529999787919,
+            "completion_ms": 1194.6593999746256,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 72.40830000955611,
+            "completion_ms": 1194.1978000104427,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 72.42300000507385,
+            "completion_ms": 1996.551999996882,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 72.21959999878891,
+            "completion_ms": 2145.4119000118226,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 72.27229999261908,
+            "completion_ms": 2830.665699992096,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 17.813599988585338,
+            "completion_ms": 1780.8992999780457,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 17.89909999934025,
+            "completion_ms": 2435.203500004718,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 34.55089998897165,
+            "completion_ms": 1789.0261000138707,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 8.685999986482784,
+            "completion_ms": 2294.7047999768984,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 15.612099989084527,
+            "completion_ms": 1759.3234999803826,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 9.697500005131587,
+            "completion_ms": 2292.685699998401,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 15.92420000815764,
+            "completion_ms": 1794.2472000140697,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 9.807599999476224,
+            "completion_ms": 2312.461900000926,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 16.01590000791475,
+            "completion_ms": 1658.3258000027854,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 8.623900008387864,
+            "completion_ms": 2287.791000009747,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 16.395999991800636,
+            "completion_ms": 1746.0224999813363,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 10.219599993433803,
+            "completion_ms": 2238.489999988815,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 27.900999994017184,
+            "completion_ms": 1706.7628999939188,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 28.093600005377084,
+            "completion_ms": 2284.3257000204176,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 11.771699995733798,
+            "completion_ms": 1735.7241999998223,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          }
+        ]
+      },
+      {
+        "scenario": "normal",
+        "client_concurrency": 10,
+        "requests": 20,
+        "completed": 20,
+        "errors": 0,
+        "error_rate": 0.0,
+        "states": {
+          "completed": 20
+        },
+        "reasons": {
+          "answer": 20
+        },
+        "submit": {
+          "p50_ms": 27.5,
+          "p95_ms": 110.65
+        },
+        "successful_completion": {
+          "p50_ms": 4134.46,
+          "p95_ms": 4787.35
+        },
+        "wall_seconds": 8.979,
+        "completed_per_second": 2.227,
+        "injected_faults": 0,
+        "observed_provider_429": 0,
+        "sql": {
+          "statements": 1022,
+          "terminal_lease_checks": 40
+        },
+        "p95_small_sample": true,
+        "samples": [
+          {
+            "submit_ms": 110.55930002476089,
+            "completion_ms": 1304.987200011965,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 110.6189000129234,
+            "completion_ms": 1165.1156000152696,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 110.67389999516308,
+            "completion_ms": 2083.836900012102,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 110.57509999955073,
+            "completion_ms": 2083.762200025376,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 110.61549998703413,
+            "completion_ms": 2974.5348000142258,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 110.64460000488907,
+            "completion_ms": 2973.9613000128884,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 110.6539000174962,
+            "completion_ms": 3886.945000005653,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 110.62379999202676,
+            "completion_ms": 3886.9380000105593,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 110.61160001554526,
+            "completion_ms": 4788.102499995148,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 110.59560001012869,
+            "completion_ms": 4787.345999997342,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 27.499599993461743,
+            "completion_ms": 4437.132799997926,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 9.798299986869097,
+            "completion_ms": 4472.870600002352,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 18.7926999933552,
+            "completion_ms": 4236.393099999987,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 18.867200007662177,
+            "completion_ms": 4494.909800007008,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 16.868400009116158,
+            "completion_ms": 4243.589499994414,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 16.951300000073388,
+            "completion_ms": 4365.785300004063,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 21.55170001788065,
+            "completion_ms": 4134.459400025662,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 21.728200023062527,
+            "completion_ms": 4244.823000015458,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 19.607900001574308,
+            "completion_ms": 3960.180099995341,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 19.683899998199195,
+            "completion_ms": 4188.598699984141,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          }
+        ]
+      },
+      {
+        "scenario": "tool_delay",
+        "client_concurrency": 5,
+        "requests": 5,
+        "completed": 5,
+        "errors": 0,
+        "error_rate": 0.0,
+        "states": {
+          "completed": 5
+        },
+        "reasons": {
+          "answer": 5
+        },
+        "submit": {
+          "p50_ms": 79.48,
+          "p95_ms": 79.51
+        },
+        "successful_completion": {
+          "p50_ms": 2440.68,
+          "p95_ms": 3507.76
+        },
+        "wall_seconds": 3.509,
+        "completed_per_second": 1.425,
+        "injected_faults": 5,
+        "observed_provider_429": 0,
+        "sql": {
+          "statements": 229,
+          "terminal_lease_checks": 10
+        },
+        "p95_small_sample": true,
+        "samples": [
+          {
+            "submit_ms": 79.48839999153279,
+            "completion_ms": 1438.3737999887671,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 79.48300000862218,
+            "completion_ms": 1437.8600000054576,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 79.4741999998223,
+            "completion_ms": 2440.712900017388,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 79.50560000608675,
+            "completion_ms": 2440.6798999989405,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 79.26989998668432,
+            "completion_ms": 3507.764899986796,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          }
+        ]
+      },
+      {
+        "scenario": "provider_429",
+        "client_concurrency": 1,
+        "requests": 1,
+        "completed": 1,
+        "errors": 0,
+        "error_rate": 0.0,
+        "states": {
+          "completed": 1
+        },
+        "reasons": {
+          "answer": 1
+        },
+        "submit": {
+          "p50_ms": 57.23,
+          "p95_ms": 57.23
+        },
+        "successful_completion": {
+          "p50_ms": 1105.57,
+          "p95_ms": 1105.57
+        },
+        "wall_seconds": 1.106,
+        "completed_per_second": 0.904,
+        "injected_faults": 1,
+        "observed_provider_429": 1,
+        "sql": {
+          "statements": 49,
+          "terminal_lease_checks": 2
+        },
+        "p95_small_sample": true,
+        "samples": [
+          {
+            "submit_ms": 57.226300006732345,
+            "completion_ms": 1105.5674999952316,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 1
+          }
+        ]
+      }
+    ]
+  },
+  "after": {
+    "git_sha": "3de2984b472403490b8156e9544a654448978908",
+    "dirty": false,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "logical_cpus": 16,
+    "python": "3.12.14",
+    "transport": "in-process ASGI with real PostgreSQL",
+    "mode": "mock",
+    "live_model_requests": 0,
+    "worker_slots": 2,
+    "per_actor_limit": 5,
+    "global_queue_limit": 64,
+    "poll_interval_seconds": 0.1,
+    "scenarios": [
+      {
+        "scenario": "normal",
+        "client_concurrency": 1,
+        "requests": 20,
+        "completed": 20,
+        "errors": 0,
+        "error_rate": 0.0,
+        "states": {
+          "completed": 20
+        },
+        "reasons": {
+          "answer": 20
+        },
+        "submit": {
+          "p50_ms": 10.29,
+          "p95_ms": 30.91
+        },
+        "successful_completion": {
+          "p50_ms": 908.42,
+          "p95_ms": 1006.62
+        },
+        "wall_seconds": 17.977,
+        "completed_per_second": 1.113,
+        "injected_faults": 0,
+        "observed_provider_429": 0,
+        "sql": {
+          "statements": 805,
+          "terminal_lease_checks": 20
+        },
+        "p95_small_sample": true,
+        "samples": [
+          {
+            "submit_ms": 65.0749999913387,
+            "completion_ms": 1016.3799999863841,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 11.143000010633841,
+            "completion_ms": 948.1139999988955,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 9.820600011153147,
+            "completion_ms": 926.7448000027798,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 30.908099986845627,
+            "completion_ms": 820.3106999862939,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 9.619499993277714,
+            "completion_ms": 915.0041000102647,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 28.141000017058104,
+            "completion_ms": 842.6376999996137,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 9.936499991454184,
+            "completion_ms": 822.2253000130877,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 8.52380000287667,
+            "completion_ms": 887.9735000082292,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 10.87349999579601,
+            "completion_ms": 1006.6205999755766,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 10.791900014737621,
+            "completion_ms": 908.4158000187017,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 9.291499998653308,
+            "completion_ms": 849.8919999983627,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 10.401800012914464,
+            "completion_ms": 912.5790999969468,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 11.197399988304824,
+            "completion_ms": 916.7294999933802,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 9.332999994512647,
+            "completion_ms": 880.0399999890942,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 10.453099996084347,
+            "completion_ms": 897.1680999966338,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 8.212299988372251,
+            "completion_ms": 921.1310999817215,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 10.2881999919191,
+            "completion_ms": 851.4203999948222,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 10.272200015606359,
+            "completion_ms": 918.531700008316,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 10.665700014214963,
+            "completion_ms": 913.8880000100471,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 9.731600002851337,
+            "completion_ms": 819.8752999887802,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          }
+        ]
+      },
+      {
+        "scenario": "normal",
+        "client_concurrency": 5,
+        "requests": 20,
+        "completed": 20,
+        "errors": 0,
+        "error_rate": 0.0,
+        "states": {
+          "completed": 20
+        },
+        "reasons": {
+          "answer": 20
+        },
+        "submit": {
+          "p50_ms": 26.1,
+          "p95_ms": 71.24
+        },
+        "successful_completion": {
+          "p50_ms": 1800.62,
+          "p95_ms": 2626.96
+        },
+        "wall_seconds": 8.994,
+        "completed_per_second": 2.224,
+        "injected_faults": 0,
+        "observed_provider_429": 0,
+        "sql": {
+          "statements": 836,
+          "terminal_lease_checks": 20
+        },
+        "p95_small_sample": true,
+        "samples": [
+          {
+            "submit_ms": 71.0716999892611,
+            "completion_ms": 1212.241000001086,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 71.15959998918697,
+            "completion_ms": 1212.316799996188,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 71.24410002143122,
+            "completion_ms": 2101.3341000070795,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 71.18130000890233,
+            "completion_ms": 2101.402500004042,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 71.24150000163354,
+            "completion_ms": 2937.629599997308,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 19.69180000014603,
+            "completion_ms": 1726.0313000006136,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 19.808399985777214,
+            "completion_ms": 2626.961300004041,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 15.87840000865981,
+            "completion_ms": 1737.764999998035,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 15.924699982861057,
+            "completion_ms": 2541.2319999886677,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 30.403399985516444,
+            "completion_ms": 1704.861099977279,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 30.609300010837615,
+            "completion_ms": 2572.118900017813,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 16.090700024506077,
+            "completion_ms": 1800.62180000823,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 16.163599997526035,
+            "completion_ms": 2600.5013000103645,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 29.280000017024577,
+            "completion_ms": 1796.9937000016216,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 29.56399999675341,
+            "completion_ms": 2592.6802000030875,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 14.558599999872968,
+            "completion_ms": 1725.7887000159826,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 8.724600018467754,
+            "completion_ms": 2521.8101000064053,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 26.104899996425956,
+            "completion_ms": 1721.978499990655,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 26.17990001454018,
+            "completion_ms": 2552.045899996301,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 20.617300004232675,
+            "completion_ms": 1756.1904999893159,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          }
+        ]
+      },
+      {
+        "scenario": "normal",
+        "client_concurrency": 10,
+        "requests": 20,
+        "completed": 20,
+        "errors": 0,
+        "error_rate": 0.0,
+        "states": {
+          "completed": 20
+        },
+        "reasons": {
+          "answer": 20
+        },
+        "submit": {
+          "p50_ms": 30.43,
+          "p95_ms": 237.93
+        },
+        "successful_completion": {
+          "p50_ms": 4371.64,
+          "p95_ms": 4918.48
+        },
+        "wall_seconds": 9.293,
+        "completed_per_second": 2.152,
+        "injected_faults": 0,
+        "observed_provider_429": 0,
+        "sql": {
+          "statements": 1013,
+          "terminal_lease_checks": 20
+        },
+        "p95_small_sample": true,
+        "samples": [
+          {
+            "submit_ms": 237.3436999914702,
+            "completion_ms": 1185.4017000005115,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 237.44799999985844,
+            "completion_ms": 1185.2381999779027,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 237.5193999905605,
+            "completion_ms": 2104.6283000032417,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 237.48200002592057,
+            "completion_ms": 2104.765000025509,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 237.51639999682084,
+            "completion_ms": 3039.6079999918584,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 237.6654999970924,
+            "completion_ms": 3039.2527999938466,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 237.81900000176392,
+            "completion_ms": 3977.9559999878984,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 237.9293999983929,
+            "completion_ms": 3977.504400012549,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 238.0286000261549,
+            "completion_ms": 4919.486300001154,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 237.55350001738407,
+            "completion_ms": 4918.477300001541,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 29.388399998424575,
+            "completion_ms": 4722.1744999988005,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 29.413999989628792,
+            "completion_ms": 4722.858699999051,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 27.705599990440533,
+            "completion_ms": 4680.919999984326,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 27.79180000652559,
+            "completion_ms": 4680.936099990504,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 30.382700002519414,
+            "completion_ms": 4675.798000011127,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 30.431299994233996,
+            "completion_ms": 4675.757100019837,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 29.794300004141405,
+            "completion_ms": 4515.621900005499,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 29.882200004067272,
+            "completion_ms": 4515.47019998543,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 23.483099997974932,
+            "completion_ms": 4371.635799994692,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 23.551999998744577,
+            "completion_ms": 4371.20120000327,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          }
+        ]
+      },
+      {
+        "scenario": "tool_delay",
+        "client_concurrency": 5,
+        "requests": 5,
+        "completed": 5,
+        "errors": 0,
+        "error_rate": 0.0,
+        "states": {
+          "completed": 5
+        },
+        "reasons": {
+          "answer": 5
+        },
+        "submit": {
+          "p50_ms": 92.84,
+          "p95_ms": 92.92
+        },
+        "successful_completion": {
+          "p50_ms": 2592.07,
+          "p95_ms": 3532.46
+        },
+        "wall_seconds": 3.534,
+        "completed_per_second": 1.415,
+        "injected_faults": 5,
+        "observed_provider_429": 0,
+        "sql": {
+          "statements": 226,
+          "terminal_lease_checks": 5
+        },
+        "p95_small_sample": true,
+        "samples": [
+          {
+            "submit_ms": 92.65109998523258,
+            "completion_ms": 1437.0613000064623,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 92.7226000057999,
+            "completion_ms": 1436.5851000184193,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 92.84279998973943,
+            "completion_ms": 2592.112999991514,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 92.9236999945715,
+            "completion_ms": 2592.0749999932013,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          },
+          {
+            "submit_ms": 92.85089999320917,
+            "completion_ms": 3532.4568999931216,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 0
+          }
+        ]
+      },
+      {
+        "scenario": "provider_429",
+        "client_concurrency": 1,
+        "requests": 1,
+        "completed": 1,
+        "errors": 0,
+        "error_rate": 0.0,
+        "states": {
+          "completed": 1
+        },
+        "reasons": {
+          "answer": 1
+        },
+        "submit": {
+          "p50_ms": 47.68,
+          "p95_ms": 47.68
+        },
+        "successful_completion": {
+          "p50_ms": 1143.5,
+          "p95_ms": 1143.5
+        },
+        "wall_seconds": 1.144,
+        "completed_per_second": 0.874,
+        "injected_faults": 1,
+        "observed_provider_429": 1,
+        "sql": {
+          "statements": 50,
+          "terminal_lease_checks": 1
+        },
+        "p95_small_sample": true,
+        "samples": [
+          {
+            "submit_ms": 47.683300013886765,
+            "completion_ms": 1143.4988000255544,
+            "state": "completed",
+            "reason": "answer",
+            "rate_limits": 1
+          }
+        ]
+      }
+    ]
+  },
+  "checks": {
+    "postgresql": {
+      "passed": 63,
+      "seconds": 73.849
+    },
+    "offline": {
+      "passed": 130,
+      "seconds": 54.88
+    },
+    "actual_worker_process_failure_and_recovery": true,
+    "terminal_legacy_record_acknowledged": true
+  },
+  "live": {
+    "requests": 0,
+    "latency": null,
+    "status": "deferred_by_user"
+  }
+}
