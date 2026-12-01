@@ -1,0 +1,47 @@
+{
+  "day": 42,
+  "date": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "code_baseline": "f5e100fc8e41f17e221612ac10e5e14498bc8d35",
+  "environment": {
+    "platform": "Windows",
+    "database": "local disposable PostgreSQL 17 with pgvector",
+    "data": "synthetic",
+    "model": "mock",
+    "live_model_requests": 0
+  },
+  "checks": [
+    {
+      "command": "python -m unittest discover -s tests/integration -v -k test_run_worker -k test_run_limits -k test_idempotency -k test_events",
+      "result": "passed",
+      "tests": 14,
+      "unittest_seconds": 20.94
+    },
+    {
+      "command": "python -m unittest discover -s tests/integration -v",
+      "result": "passed",
+      "tests": 63,
+      "unittest_seconds": 77.045,
+      "includes_targeted_cases": true
+    },
+    {
+      "command": "python scripts/check_offline.py",
+      "unittest_result": "passed",
+      "tests": 130,
+      "unittest_seconds": 56.499
+    }
+  ],
+  "scenarios": {
+    "worker_restart": "tests/integration/test_run_worker.py",
+    "duplicate_ticket_submission": "tests/integration/test_idempotency.py",
+    "sse_disconnect": "tests/integration/test_events.py",
+    "timeout_and_cancellation": "tests/integration/test_run_limits.py"
+  },
+  "reviewed_without_new_measurement": [
+    "Fresh run submission creates a new run",
+    "Default 120-second deadline",
+    "Production recovery times",
+    "Database failover",
+    "Live model latency and costs"
+  ]
+}
