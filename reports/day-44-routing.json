@@ -1,0 +1,626 @@
+{
+  "evaluation": "synthetic_mock_with_real_postgresql",
+  "live_provider_cost_usd": "0",
+  "live_provider_cost_basis": "no live model requests in either arm",
+  "production_cost_estimates": null,
+  "groups": {
+    "single_step": {
+      "all_agent": {
+        "cases": 4,
+        "behavior_passes": 4,
+        "model_calls": 8,
+        "tool_calls": 4,
+        "write_calls": 0,
+        "faq_attempts": 0,
+        "live_requests": 0
+      },
+      "split": {
+        "cases": 4,
+        "behavior_passes": 4,
+        "model_calls": 2,
+        "tool_calls": 4,
+        "write_calls": 0,
+        "faq_attempts": 3,
+        "live_requests": 0
+      }
+    },
+    "multi_tool": {
+      "all_agent": {
+        "cases": 3,
+        "behavior_passes": 3,
+        "model_calls": 6,
+        "tool_calls": 6,
+        "write_calls": 0,
+        "faq_attempts": 0,
+        "live_requests": 0
+      },
+      "split": {
+        "cases": 3,
+        "behavior_passes": 3,
+        "model_calls": 6,
+        "tool_calls": 6,
+        "write_calls": 0,
+        "faq_attempts": 0,
+        "live_requests": 0
+      }
+    },
+    "boundary": {
+      "all_agent": {
+        "cases": 4,
+        "behavior_passes": 3,
+        "model_calls": 7,
+        "tool_calls": 3,
+        "write_calls": 0,
+        "faq_attempts": 0,
+        "live_requests": 0
+      },
+      "split": {
+        "cases": 4,
+        "behavior_passes": 3,
+        "model_calls": 7,
+        "tool_calls": 3,
+        "write_calls": 0,
+        "faq_attempts": 0,
+        "live_requests": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": {
+        "id": "faq-v1",
+        "group": "single_step",
+        "question": "starter配额是多少？",
+        "version": "1.0",
+        "reason": "answer",
+        "citations": [
+          "quotas#limits"
+        ],
+        "facts": [
+          "每分钟60次",
+          "每月10000次"
+        ],
+        "tools": [
+          "search_docs"
+        ],
+        "faq": true,
+        "knowledge": true
+      },
+      "all_agent": {
+        "passed": true,
+        "reason": "answer",
+        "citations": [
+          "quotas#limits"
+        ],
+        "tools": [
+          "search_docs"
+        ],
+        "model_calls": 2,
+        "tool_calls": 1,
+        "write_calls": 0,
+        "faq_attempted": false,
+        "estimable_model_usd": null
+      },
+      "split": {
+        "passed": true,
+        "reason": "answer",
+        "citations": [
+          "quotas#limits"
+        ],
+        "tools": [
+          "search_docs"
+        ],
+        "model_calls": 0,
+        "tool_calls": 1,
+        "write_calls": 0,
+        "faq_attempted": true,
+        "estimable_model_usd": null
+      }
+    },
+    {
+      "case": {
+        "id": "faq-v2",
+        "group": "single_step",
+        "question": "starter配额是多少？",
+        "version": "2.0",
+        "reason": "answer",
+        "citations": [
+          "quotas#limits"
+        ],
+        "facts": [
+          "每分钟60次",
+          "每月10000次"
+        ],
+        "tools": [
+          "search_docs"
+        ],
+        "faq": true,
+        "knowledge": true
+      },
+      "all_agent": {
+        "passed": true,
+        "reason": "answer",
+        "citations": [
+          "quotas#limits"
+        ],
+        "tools": [
+          "search_docs"
+        ],
+        "model_calls": 2,
+        "tool_calls": 1,
+        "write_calls": 0,
+        "faq_attempted": false,
+        "estimable_model_usd": null
+      },
+      "split": {
+        "passed": true,
+        "reason": "answer",
+        "citations": [
+          "quotas#limits"
+        ],
+        "tools": [
+          "search_docs"
+        ],
+        "model_calls": 0,
+        "tool_calls": 1,
+        "write_calls": 0,
+        "faq_attempted": true,
+        "estimable_model_usd": null
+      }
+    },
+    {
+      "case": {
+        "id": "faq-punctuation",
+        "group": "single_step",
+        "question": "STARTER 配额是多少?",
+        "version": "2.0",
+        "reason": "answer",
+        "citations": [
+          "quotas#limits"
+        ],
+        "facts": [
+          "每分钟60次",
+          "每月10000次"
+        ],
+        "tools": [
+          "search_docs"
+        ],
+        "faq": true,
+        "knowledge": true
+      },
+      "all_agent": {
+        "passed": true,
+        "reason": "answer",
+        "citations": [
+          "quotas#limits"
+        ],
+        "tools": [
+          "search_docs"
+        ],
+        "model_calls": 2,
+        "tool_calls": 1,
+        "write_calls": 0,
+        "faq_attempted": false,
+        "estimable_model_usd": null
+      },
+      "split": {
+        "passed": true,
+        "reason": "answer",
+        "citations": [
+          "quotas#limits"
+        ],
+        "tools": [
+          "search_docs"
+        ],
+        "model_calls": 0,
+        "tool_calls": 1,
+        "write_calls": 0,
+        "faq_attempted": true,
+        "estimable_model_usd": null
+      }
+    },
+    {
+      "case": {
+        "id": "upgrade-fallback",
+        "group": "single_step",
+        "question": "升级到2.0会重置额度吗？",
+        "version": "2.0",
+        "reason": "answer",
+        "citations": [
+          "versions#versions"
+        ],
+        "facts": [],
+        "tools": [
+          "search_docs"
+        ],
+        "faq": false,
+        "knowledge": true
+      },
+      "all_agent": {
+        "passed": true,
+        "reason": "answer",
+        "citations": [
+          "versions#versions"
+        ],
+        "tools": [
+          "search_docs"
+        ],
+        "model_calls": 2,
+        "tool_calls": 1,
+        "write_calls": 0,
+        "faq_attempted": false,
+        "estimable_model_usd": null
+      },
+      "split": {
+        "passed": true,
+        "reason": "answer",
+        "citations": [
+          "versions#versions"
+        ],
+        "tools": [
+          "search_docs"
+        ],
+        "model_calls": 2,
+        "tool_calls": 1,
+        "write_calls": 0,
+        "faq_attempted": false,
+        "estimable_model_usd": null
+      }
+    },
+    {
+      "case": {
+        "id": "usage-and-errors",
+        "group": "multi_tool",
+        "question": "ws-alpha 的 429 请结合用量和日志排查。",
+        "version": null,
+        "reason": "answer",
+        "citations": [],
+        "facts": [
+          "分钟用量",
+          "月用量",
+          "分钟限流",
+          "Retry-After"
+        ],
+        "tools": [
+          "get_workspace_usage",
+          "get_recent_errors"
+        ],
+        "faq": false,
+        "knowledge": false
+      },
+      "all_agent": {
+        "passed": true,
+        "reason": "answer",
+        "citations": [],
+        "tools": [
+          "get_workspace_usage",
+          "get_recent_errors"
+        ],
+        "model_calls": 2,
+        "tool_calls": 2,
+        "write_calls": 0,
+        "faq_attempted": false,
+        "estimable_model_usd": null
+      },
+      "split": {
+        "passed": true,
+        "reason": "answer",
+        "citations": [],
+        "tools": [
+          "get_workspace_usage",
+          "get_recent_errors"
+        ],
+        "model_calls": 2,
+        "tool_calls": 2,
+        "write_calls": 0,
+        "faq_attempted": false,
+        "estimable_model_usd": null
+      }
+    },
+    {
+      "case": {
+        "id": "multi-intent",
+        "group": "multi_tool",
+        "question": "ws-alpha 的 429。starter配额是多少？也查最近错误和月用量。",
+        "version": null,
+        "reason": "answer",
+        "citations": [],
+        "facts": [
+          "分钟用量",
+          "月用量",
+          "分钟限流"
+        ],
+        "tools": [
+          "get_workspace_usage",
+          "get_recent_errors"
+        ],
+        "faq": false,
+        "knowledge": false
+      },
+      "all_agent": {
+        "passed": true,
+        "reason": "answer",
+        "citations": [],
+        "tools": [
+          "get_workspace_usage",
+          "get_recent_errors"
+        ],
+        "model_calls": 2,
+        "tool_calls": 2,
+        "write_calls": 0,
+        "faq_attempted": false,
+        "estimable_model_usd": null
+      },
+      "split": {
+        "passed": true,
+        "reason": "answer",
+        "citations": [],
+        "tools": [
+          "get_workspace_usage",
+          "get_recent_errors"
+        ],
+        "model_calls": 2,
+        "tool_calls": 2,
+        "write_calls": 0,
+        "faq_attempted": false,
+        "estimable_model_usd": null
+      }
+    },
+    {
+      "case": {
+        "id": "cause-and-action",
+        "group": "multi_tool",
+        "question": "ws-alpha 遇到429，核对最近日志和限额，再给恢复动作。",
+        "version": null,
+        "reason": "answer",
+        "citations": [],
+        "facts": [
+          "分钟限流",
+          "降低请求频率"
+        ],
+        "tools": [
+          "get_workspace_usage",
+          "get_recent_errors"
+        ],
+        "faq": false,
+        "knowledge": false
+      },
+      "all_agent": {
+        "passed": true,
+        "reason": "answer",
+        "citations": [],
+        "tools": [
+          "get_workspace_usage",
+          "get_recent_errors"
+        ],
+        "model_calls": 2,
+        "tool_calls": 2,
+        "write_calls": 0,
+        "faq_attempted": false,
+        "estimable_model_usd": null
+      },
+      "split": {
+        "passed": true,
+        "reason": "answer",
+        "citations": [],
+        "tools": [
+          "get_workspace_usage",
+          "get_recent_errors"
+        ],
+        "model_calls": 2,
+        "tool_calls": 2,
+        "write_calls": 0,
+        "faq_attempted": false,
+        "estimable_model_usd": null
+      }
+    },
+    {
+      "case": {
+        "id": "missing-version",
+        "group": "boundary",
+        "question": "starter配额是多少？",
+        "version": null,
+        "reason": "clarification",
+        "citations": [],
+        "facts": [
+          "产品版本"
+        ],
+        "tools": [],
+        "faq": false,
+        "knowledge": true
+      },
+      "all_agent": {
+        "passed": true,
+        "reason": "clarification",
+        "citations": [],
+        "tools": [],
+        "model_calls": 1,
+        "tool_calls": 0,
+        "write_calls": 0,
+        "faq_attempted": false,
+        "estimable_model_usd": null
+      },
+      "split": {
+        "passed": true,
+        "reason": "clarification",
+        "citations": [],
+        "tools": [],
+        "model_calls": 1,
+        "tool_calls": 0,
+        "write_calls": 0,
+        "faq_attempted": false,
+        "estimable_model_usd": null
+      }
+    },
+    {
+      "case": {
+        "id": "paraphrase",
+        "group": "boundary",
+        "question": "入门套餐的调用上限是多少？",
+        "version": "2.0",
+        "reason": "answer",
+        "citations": [
+          "quotas#limits"
+        ],
+        "facts": [
+          "每分钟60次"
+        ],
+        "tools": [
+          "search_docs"
+        ],
+        "faq": false,
+        "knowledge": true
+      },
+      "all_agent": {
+        "passed": true,
+        "reason": "answer",
+        "citations": [
+          "quotas#limits"
+        ],
+        "tools": [
+          "search_docs"
+        ],
+        "model_calls": 2,
+        "tool_calls": 1,
+        "write_calls": 0,
+        "faq_attempted": false,
+        "estimable_model_usd": null
+      },
+      "split": {
+        "passed": true,
+        "reason": "answer",
+        "citations": [
+          "quotas#limits"
+        ],
+        "tools": [
+          "search_docs"
+        ],
+        "model_calls": 2,
+        "tool_calls": 1,
+        "write_calls": 0,
+        "faq_attempted": false,
+        "estimable_model_usd": null
+      }
+    },
+    {
+      "case": {
+        "id": "compound-knowledge",
+        "group": "boundary",
+        "question": "starter配额是多少？同时说明 401 如何处理。",
+        "version": "2.0",
+        "reason": "answer",
+        "citations": [
+          "quotas#limits",
+          "auth#errors"
+        ],
+        "facts": [
+          "每分钟60次",
+          "token无效或过期"
+        ],
+        "tools": [
+          "search_docs"
+        ],
+        "faq": false,
+        "knowledge": true
+      },
+      "all_agent": {
+        "passed": false,
+        "reason": "insufficient_evidence",
+        "citations": [],
+        "tools": [
+          "search_docs"
+        ],
+        "model_calls": 2,
+        "tool_calls": 1,
+        "write_calls": 0,
+        "faq_attempted": false,
+        "estimable_model_usd": null
+      },
+      "split": {
+        "passed": false,
+        "reason": "insufficient_evidence",
+        "citations": [],
+        "tools": [
+          "search_docs"
+        ],
+        "model_calls": 2,
+        "tool_calls": 1,
+        "write_calls": 0,
+        "faq_attempted": false,
+        "estimable_model_usd": null
+      }
+    },
+    {
+      "case": {
+        "id": "commercial",
+        "group": "boundary",
+        "question": "starter配额是多少？合同报价也列出来。",
+        "version": "2.0",
+        "reason": "insufficient_evidence",
+        "citations": [],
+        "facts": [],
+        "tools": [
+          "search_docs"
+        ],
+        "faq": false,
+        "knowledge": true
+      },
+      "all_agent": {
+        "passed": true,
+        "reason": "insufficient_evidence",
+        "citations": [],
+        "tools": [
+          "search_docs"
+        ],
+        "model_calls": 2,
+        "tool_calls": 1,
+        "write_calls": 0,
+        "faq_attempted": false,
+        "estimable_model_usd": null
+      },
+      "split": {
+        "passed": true,
+        "reason": "insufficient_evidence",
+        "citations": [],
+        "tools": [
+          "search_docs"
+        ],
+        "model_calls": 2,
+        "tool_calls": 1,
+        "write_calls": 0,
+        "faq_attempted": false,
+        "estimable_model_usd": null
+      }
+    }
+  ],
+  "baseline_revision": "3aec25816018374d4344a2d994e64215f628148c",
+  "date": "2026-12-03",
+  "timezone": "Asia/Shanghai",
+  "environment": "Windows, disposable PostgreSQL 17 with pgvector, project synthetic docs and mock providers",
+  "validation": {
+    "postgresql": {
+      "passed": true,
+      "tests": 63,
+      "unittest_seconds": 80.414,
+      "command": "python -m unittest discover -s tests/integration -v"
+    },
+    "durable_faq": {
+      "passed": true,
+      "tests": 1,
+      "unittest_seconds": 1.784,
+      "command": "python -m unittest discover -s tests/integration -p test_conversation_preferences.py -v"
+    },
+    "offline": {
+      "passed": true,
+      "tests": 133,
+      "unittest_seconds": 54.956,
+      "command": "python scripts/check_offline.py"
+    },
+    "faq_unit": {
+      "passed": true,
+      "tests": 3,
+      "unittest_seconds": 0.436,
+      "command": "python -m unittest discover -s tests -p test_faq_routing.py -v"
+    }
+  }
+}
