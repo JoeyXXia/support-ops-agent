@@ -88,6 +88,7 @@ class PersistentMemoryTests(PostgreSQLCase):
                     for reply, expected in ((first, "1.0"), (second, "2.0")):
                         self.assertEqual(reply.status_code, 202)
                         run = await settled(client, reply.json()["id"], alpha)
+                        self.assertEqual((run["model_calls"], run["tool_calls"]), (0, 1))
                         self.assertEqual(
                             {row["product_version"] for row in run["citations"]}, {expected}
                         )

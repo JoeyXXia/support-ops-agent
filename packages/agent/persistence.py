@@ -180,6 +180,7 @@ async def execute_run(
                 transport=record.get("read_tool_transport", "direct"),
             ),
             checkpointer=saver,
+            faq_product_version=settings["product_version"] if settings["knowledge"] else None,
             operation_guard=operation_guard,
         )
         config = {"configurable": {"thread_id": str(run_id)}}

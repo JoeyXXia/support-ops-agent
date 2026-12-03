@@ -11,6 +11,7 @@ from langsmith import tracing_context
 from packages.tools.schemas import AuthContext
 
 from .costs import CostPolicy
+from .faq import FAQ_MODEL, faq_request, faq_response
 from .loop import AgentLoop, AgentTurn, RunResult
 from .models import ModelRequest, ModelResponse
 from .retry import OperationFailure
@@ -23,8 +24,11 @@ class SupportState(TypedDict):
 
 
 class GraphAgent(AgentLoop):
-    def __init__(self, provider, executor, *, checkpointer=None, **limits):
+    def __init__(
+        self, provider, executor, *, checkpointer=None, faq_product_version=None, **limits
+    ):
         super().__init__(provider, executor, **limits)
+        self.faq_product_version = faq_product_version
         graph = StateGraph(SupportState)
         graph.add_node("classify", self._classify)
         graph.add_node("retrieve", self._retrieve)
@@ -37,7 +41,7 @@ class GraphAgent(AgentLoop):
         graph.add_edge(START, "classify")
         for node, destinations in (
             ("classify", ("retrieve", "call_tool", "answer", "done")),
-            ("retrieve", ("classify", "done")),
+            ("retrieve", ("classify", "answer", "done")),
             ("call_tool", ("classify", "done")),
             ("answer", ("clarify", "await_approval", "done")),
         ):
@@ -56,7 +60,15 @@ class GraphAgent(AgentLoop):
 
     async def _classify(self, state: SupportState):
         turn = self._restore(state["turn"])
-        next_node = await self.classify(turn)
+        shortcut = None
+        if turn.grounded and turn.result.steps == 0:
+            shortcut = faq_request(turn.request.messages[1].content, self.faq_product_version)
+        if shortcut is None:
+            next_node = await self.classify(turn)
+        else:
+            turn.result.steps = 1
+            turn.emit({"step": 1, "kind": "step.started"})
+            next_node = self.route_response(turn, shortcut)
         return {
             "turn": self._snapshot(turn),
             "path": [*state["path"], "classify"],
@@ -67,6 +79,11 @@ class GraphAgent(AgentLoop):
         turn = self._restore(state["turn"])
         succeeded = await self.call_tools(turn)
         next_node = "classify" if succeeded and turn.result.steps < self.max_steps else "done"
+        if succeeded and node == "retrieve" and turn.response.model == FAQ_MODEL:
+            response = faq_response(turn.evidence, self.faq_product_version)
+            if response is not None:
+                turn.response = response
+                next_node = "answer"
         if succeeded and next_node == "done":
             self._stop(turn, "step_budget")
         return {

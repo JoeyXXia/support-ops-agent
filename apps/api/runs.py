@@ -93,7 +93,9 @@ class RunStore:
                 if knowledge
                 else self.provider_factory()
             )
-            graph = GraphAgent(provider, self.executor)
+            graph = GraphAgent(
+                provider, self.executor, faq_product_version=product_version if knowledge else None
+            )
             with run_scope(record):
                 result = await graph.run(
                     record["question"],

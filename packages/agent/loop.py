@@ -258,6 +258,10 @@ class AgentLoop:
         if reason:
             self._stop(turn, reason)
             return "done"
+        return self.route_response(turn, response)
+
+    def route_response(self, turn, response):
+        result, request = turn.result, turn.request
         turn.response = response
         if not response.tool_calls:
             return "answer"
