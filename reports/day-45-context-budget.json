@@ -1,0 +1,2324 @@
+{
+  "evaluation": "single_mock_model_with_local_postgresql",
+  "dataset": "evals/day-14-rag.jsonl",
+  "dataset_sha256": "22d0dbeeb62c342b012b338ac4e74044543004d8d27216b9c68106d582d7b507",
+  "excluded_case_ids": [
+    "dev-010",
+    "dev-011",
+    "dev-012",
+    "rag-007"
+  ],
+  "configuration": {
+    "retrieval_mode": "bm25",
+    "rerank": false,
+    "candidate_depth": 20,
+    "max_context_passages": 5,
+    "context_budgets_utf8_bytes": [
+      2048,
+      1024,
+      512
+    ],
+    "embedding_model": "fixture-embedding-v1",
+    "answer_model": "knowledge-mock-v1",
+    "system_prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+    "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+    "max_output_tokens": 256
+  },
+  "acceptance": {
+    "max_previously_passing_answer_losses": 0,
+    "max_previously_hit_case_losses": 0,
+    "minimum_evidence_p50_reduction": 0.2
+  },
+  "variants": {
+    "2048": {
+      "hit_at_5": 1.0,
+      "retrieval_hits": 17,
+      "retrieval_cases": 17,
+      "mock_answer_passes": 9,
+      "mock_answer_cases": 21,
+      "retrieval_ms_p50": 3.8903000531718135,
+      "answer_pipeline_ms_p50": 5.4209999507293105,
+      "retrieval_misses": {},
+      "cases": [
+        {
+          "id": "dev-001",
+          "answerability": "answer",
+          "expected_sources": [
+            "quotas#limits"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "roles#access",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota",
+              "scope": "public"
+            },
+            {
+              "source": "quotas",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "answer",
+          "citations": [
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            }
+          ],
+          "mock_answer_pass": true,
+          "retrieval_ms": 11.11500000115484,
+          "answer_pipeline_ms": 16.366399941034615,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 1372,
+          "tool_output_utf8_bytes": 2291
+        },
+        {
+          "id": "dev-002",
+          "answerability": "answer",
+          "expected_sources": [
+            "quotas#limits"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            },
+            {
+              "source": "retry#policy",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 5.684900097548962,
+          "answer_pipeline_ms": 7.176099927164614,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 1422,
+          "tool_output_utf8_bytes": 2351
+        },
+        {
+          "id": "dev-003",
+          "answerability": "answer",
+          "expected_sources": [
+            "versions#versions"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            },
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "versions",
+              "scope": "public"
+            },
+            {
+              "source": "retry#policy",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "answer",
+          "citations": [
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            }
+          ],
+          "mock_answer_pass": true,
+          "retrieval_ms": 4.916600068099797,
+          "answer_pipeline_ms": 6.294300081208348,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 1417,
+          "tool_output_utf8_bytes": 2336
+        },
+        {
+          "id": "dev-004",
+          "answerability": "answer",
+          "expected_sources": [
+            "rate-limit#diagnosis"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "rate-limit#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "retry#policy",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "answer",
+          "citations": [
+            {
+              "source": "rate-limit#diagnosis",
+              "scope": "public"
+            }
+          ],
+          "mock_answer_pass": true,
+          "retrieval_ms": 4.674699972383678,
+          "answer_pipeline_ms": 6.954799988307059,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 1245,
+          "tool_output_utf8_bytes": 2013
+        },
+        {
+          "id": "dev-005",
+          "answerability": "answer",
+          "expected_sources": [
+            "monthly-quota#diagnosis"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "retry#policy",
+              "scope": "public"
+            },
+            {
+              "source": "rate-limit#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "retry",
+              "scope": "public"
+            },
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "answer",
+          "citations": [
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            }
+          ],
+          "mock_answer_pass": true,
+          "retrieval_ms": 4.239899921230972,
+          "answer_pipeline_ms": 5.728799966163933,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 1444,
+          "tool_output_utf8_bytes": 2368
+        },
+        {
+          "id": "dev-006",
+          "answerability": "clarify",
+          "expected_sources": [
+            "rate-limit#diagnosis"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            },
+            {
+              "source": "rate-limit#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "retry#policy",
+              "scope": "public"
+            },
+            {
+              "source": "roles#access",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 3.8903000531718135,
+          "answer_pipeline_ms": 5.4552999790757895,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 1558,
+          "tool_output_utf8_bytes": 2469
+        },
+        {
+          "id": "dev-007",
+          "answerability": "clarify",
+          "expected_sources": [
+            "rate-limit#diagnosis"
+          ],
+          "candidate_hit": null,
+          "hit_at_5": null,
+          "selected": [],
+          "rerank_status": null,
+          "reason": "clarification",
+          "citations": [],
+          "mock_answer_pass": true,
+          "retrieval_ms": null,
+          "answer_pipeline_ms": 1.0591000318527222,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": null,
+          "tool_output_utf8_bytes": null
+        },
+        {
+          "id": "dev-008",
+          "answerability": "abstain",
+          "expected_sources": [],
+          "candidate_hit": null,
+          "hit_at_5": null,
+          "selected": [
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "retry",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota",
+              "scope": "public"
+            },
+            {
+              "source": "quotas",
+              "scope": "public"
+            },
+            {
+              "source": "versions",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": true,
+          "retrieval_ms": 3.514799987897277,
+          "answer_pipeline_ms": 4.834799910895526,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 1125,
+          "tool_output_utf8_bytes": 2023
+        },
+        {
+          "id": "dev-009",
+          "answerability": "answer",
+          "expected_sources": [
+            "auth#errors"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "auth#errors",
+              "scope": "public"
+            },
+            {
+              "source": "rate-limit#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "retry#policy",
+              "scope": "public"
+            },
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "answer",
+          "citations": [
+            {
+              "source": "auth#errors",
+              "scope": "public"
+            }
+          ],
+          "mock_answer_pass": true,
+          "retrieval_ms": 3.7592999869957566,
+          "answer_pipeline_ms": 5.199300008825958,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 1495,
+          "tool_output_utf8_bytes": 2404
+        },
+        {
+          "id": "exact-001",
+          "answerability": "answer",
+          "expected_sources": [
+            "auth#errors"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "auth#errors",
+              "scope": "public"
+            },
+            {
+              "source": "rate-limit#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "retry#policy",
+              "scope": "public"
+            },
+            {
+              "source": "tickets#approval",
+              "scope": "public"
+            },
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 4.057200043462217,
+          "answer_pipeline_ms": 5.576400086283684,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 1571,
+          "tool_output_utf8_bytes": 2478
+        },
+        {
+          "id": "exact-002",
+          "answerability": "answer",
+          "expected_sources": [
+            "versions#versions"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "versions",
+              "scope": "public"
+            },
+            {
+              "source": "rate-limit#diagnosis",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 3.704700036905706,
+          "answer_pipeline_ms": 5.123300012201071,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 1459,
+          "tool_output_utf8_bytes": 2391
+        },
+        {
+          "id": "exact-003",
+          "answerability": "answer",
+          "expected_sources": [
+            "rate-limit#diagnosis"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            },
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "rate-limit#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "retry#policy",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 3.54850001167506,
+          "answer_pipeline_ms": 4.8198000295087695,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 1231,
+          "tool_output_utf8_bytes": 1982
+        },
+        {
+          "id": "rag-001",
+          "answerability": "answer",
+          "expected_sources": [
+            "quotas#limits"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "rate-limit#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            },
+            {
+              "source": "retry#policy",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 3.8389000110328197,
+          "answer_pipeline_ms": 5.285899969749153,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 1555,
+          "tool_output_utf8_bytes": 2485
+        },
+        {
+          "id": "rag-002",
+          "answerability": "answer",
+          "expected_sources": [
+            "auth#errors"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "auth#errors",
+              "scope": "public"
+            },
+            {
+              "source": "roles#access",
+              "scope": "public"
+            },
+            {
+              "source": "retry#policy",
+              "scope": "public"
+            },
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "rate-limit",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 3.8422999205067754,
+          "answer_pipeline_ms": 5.173299927264452,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 1410,
+          "tool_output_utf8_bytes": 2304
+        },
+        {
+          "id": "rag-003",
+          "answerability": "answer",
+          "expected_sources": [
+            "versions#versions"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "versions",
+              "scope": "public"
+            },
+            {
+              "source": "quotas",
+              "scope": "public"
+            },
+            {
+              "source": "rate-limit#diagnosis",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 3.7682000547647476,
+          "answer_pipeline_ms": 5.4209999507293105,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 1352,
+          "tool_output_utf8_bytes": 2280
+        },
+        {
+          "id": "rag-004",
+          "answerability": "answer",
+          "expected_sources": [
+            "retry#policy"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "retry#policy",
+              "scope": "public"
+            },
+            {
+              "source": "rate-limit#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 4.381799953989685,
+          "answer_pipeline_ms": 5.820799968205392,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 1555,
+          "tool_output_utf8_bytes": 2485
+        },
+        {
+          "id": "rag-005",
+          "answerability": "answer",
+          "expected_sources": [
+            "monthly-quota#diagnosis",
+            "quotas#limits"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "retry#policy",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "rate-limit#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 4.784699995070696,
+          "answer_pipeline_ms": 6.568499957211316,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 1555,
+          "tool_output_utf8_bytes": 2485
+        },
+        {
+          "id": "rag-006",
+          "answerability": "clarify",
+          "expected_sources": [
+            "rate-limit#diagnosis",
+            "versions#versions"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "rate-limit#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            },
+            {
+              "source": "retry#policy",
+              "scope": "public"
+            },
+            {
+              "source": "roles#access",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 3.6407000152394176,
+          "answer_pipeline_ms": 5.192799959331751,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 1558,
+          "tool_output_utf8_bytes": 2469
+        },
+        {
+          "id": "rag-008",
+          "answerability": "answer",
+          "expected_sources": [
+            "tickets#approval"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "tickets#approval",
+              "scope": "public"
+            },
+            {
+              "source": "roles#access",
+              "scope": "public"
+            },
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "retry#policy",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 5.196399986743927,
+          "answer_pipeline_ms": 7.227999973110855,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 1615,
+          "tool_output_utf8_bytes": 2530
+        },
+        {
+          "id": "rag-009",
+          "answerability": "abstain",
+          "expected_sources": [],
+          "candidate_hit": null,
+          "hit_at_5": null,
+          "selected": [
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "tickets#approval",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota",
+              "scope": "public"
+            },
+            {
+              "source": "quotas",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": true,
+          "retrieval_ms": 3.501600003801286,
+          "answer_pipeline_ms": 5.101399961858988,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 1400,
+          "tool_output_utf8_bytes": 2325
+        },
+        {
+          "id": "rag-010",
+          "answerability": "clarify",
+          "expected_sources": [
+            "versions#versions",
+            "rate-limit#diagnosis"
+          ],
+          "candidate_hit": null,
+          "hit_at_5": null,
+          "selected": [],
+          "rerank_status": null,
+          "reason": "clarification",
+          "citations": [],
+          "mock_answer_pass": true,
+          "retrieval_ms": null,
+          "answer_pipeline_ms": 1.2200000928714871,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": null,
+          "tool_output_utf8_bytes": null
+        }
+      ],
+      "evidence_bytes_p50": 1444,
+      "tool_output_bytes_p50": 2368
+    },
+    "1024": {
+      "hit_at_5": 1.0,
+      "retrieval_hits": 17,
+      "retrieval_cases": 17,
+      "mock_answer_passes": 9,
+      "mock_answer_cases": 21,
+      "retrieval_ms_p50": 4.014399950392544,
+      "answer_pipeline_ms_p50": 5.340200033970177,
+      "retrieval_misses": {},
+      "cases": [
+        {
+          "id": "dev-001",
+          "answerability": "answer",
+          "expected_sources": [
+            "quotas#limits"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "roles#access",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "answer",
+          "citations": [
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            }
+          ],
+          "mock_answer_pass": true,
+          "retrieval_ms": 5.0969000440090895,
+          "answer_pipeline_ms": 6.699199904687703,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 959,
+          "tool_output_utf8_bytes": 1548
+        },
+        {
+          "id": "dev-002",
+          "answerability": "answer",
+          "expected_sources": [
+            "quotas#limits"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 4.791999934241176,
+          "answer_pipeline_ms": 6.40039995778352,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 911,
+          "tool_output_utf8_bytes": 1508
+        },
+        {
+          "id": "dev-003",
+          "answerability": "answer",
+          "expected_sources": [
+            "versions#versions"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            },
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "answer",
+          "citations": [
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            }
+          ],
+          "mock_answer_pass": true,
+          "retrieval_ms": 4.231499973684549,
+          "answer_pipeline_ms": 5.647800047881901,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 911,
+          "tool_output_utf8_bytes": 1508
+        },
+        {
+          "id": "dev-004",
+          "answerability": "answer",
+          "expected_sources": [
+            "rate-limit#diagnosis"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "rate-limit#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "answer",
+          "citations": [
+            {
+              "source": "rate-limit#diagnosis",
+              "scope": "public"
+            }
+          ],
+          "mock_answer_pass": true,
+          "retrieval_ms": 4.186500096693635,
+          "answer_pipeline_ms": 5.638199974782765,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 944,
+          "tool_output_utf8_bytes": 1552
+        },
+        {
+          "id": "dev-005",
+          "answerability": "answer",
+          "expected_sources": [
+            "monthly-quota#diagnosis"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "retry#policy",
+              "scope": "public"
+            },
+            {
+              "source": "rate-limit#diagnosis",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "answer",
+          "citations": [
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            }
+          ],
+          "mock_answer_pass": true,
+          "retrieval_ms": 4.438999923877418,
+          "answer_pipeline_ms": 6.208900013007224,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 966,
+          "tool_output_utf8_bytes": 1566
+        },
+        {
+          "id": "dev-006",
+          "answerability": "clarify",
+          "expected_sources": [
+            "rate-limit#diagnosis"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            },
+            {
+              "source": "rate-limit#diagnosis",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 3.6325999535620213,
+          "answer_pipeline_ms": 4.98109997715801,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 930,
+          "tool_output_utf8_bytes": 1521
+        },
+        {
+          "id": "dev-007",
+          "answerability": "clarify",
+          "expected_sources": [
+            "rate-limit#diagnosis"
+          ],
+          "candidate_hit": null,
+          "hit_at_5": null,
+          "selected": [],
+          "rerank_status": null,
+          "reason": "clarification",
+          "citations": [],
+          "mock_answer_pass": true,
+          "retrieval_ms": null,
+          "answer_pipeline_ms": 1.154600060544908,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": null,
+          "tool_output_utf8_bytes": null
+        },
+        {
+          "id": "dev-008",
+          "answerability": "abstain",
+          "expected_sources": [],
+          "candidate_hit": null,
+          "hit_at_5": null,
+          "selected": [
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "retry",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota",
+              "scope": "public"
+            },
+            {
+              "source": "quotas",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": true,
+          "retrieval_ms": 4.0445999475196,
+          "answer_pipeline_ms": 5.340200033970177,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 920,
+          "tool_output_utf8_bytes": 1656
+        },
+        {
+          "id": "dev-009",
+          "answerability": "answer",
+          "expected_sources": [
+            "auth#errors"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "auth#errors",
+              "scope": "public"
+            },
+            {
+              "source": "rate-limit#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "answer",
+          "citations": [
+            {
+              "source": "auth#errors",
+              "scope": "public"
+            }
+          ],
+          "mock_answer_pass": true,
+          "retrieval_ms": 3.8893999299034476,
+          "answer_pipeline_ms": 5.216700024902821,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 915,
+          "tool_output_utf8_bytes": 1496
+        },
+        {
+          "id": "exact-001",
+          "answerability": "answer",
+          "expected_sources": [
+            "auth#errors"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "auth#errors",
+              "scope": "public"
+            },
+            {
+              "source": "rate-limit#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "retry#policy",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 3.3969999058172107,
+          "answer_pipeline_ms": 4.85540006775409,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 906,
+          "tool_output_utf8_bytes": 1485
+        },
+        {
+          "id": "exact-002",
+          "answerability": "answer",
+          "expected_sources": [
+            "versions#versions"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 4.480500007048249,
+          "answer_pipeline_ms": 6.4474999671801925,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 911,
+          "tool_output_utf8_bytes": 1508
+        },
+        {
+          "id": "exact-003",
+          "answerability": "answer",
+          "expected_sources": [
+            "rate-limit#diagnosis"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            },
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "rate-limit#diagnosis",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 4.014399950392544,
+          "answer_pipeline_ms": 5.486499983817339,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 930,
+          "tool_output_utf8_bytes": 1521
+        },
+        {
+          "id": "rag-001",
+          "answerability": "answer",
+          "expected_sources": [
+            "quotas#limits"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "rate-limit#diagnosis",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 3.7272999761626124,
+          "answer_pipeline_ms": 5.079700029455125,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 975,
+          "tool_output_utf8_bytes": 1577
+        },
+        {
+          "id": "rag-002",
+          "answerability": "answer",
+          "expected_sources": [
+            "auth#errors"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "auth#errors",
+              "scope": "public"
+            },
+            {
+              "source": "roles#access",
+              "scope": "public"
+            },
+            {
+              "source": "retry#policy",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 3.3908000914379954,
+          "answer_pipeline_ms": 4.789399914443493,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 890,
+          "tool_output_utf8_bytes": 1456
+        },
+        {
+          "id": "rag-003",
+          "answerability": "answer",
+          "expected_sources": [
+            "versions#versions"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "versions",
+              "scope": "public"
+            },
+            {
+              "source": "quotas",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 52.9942000284791,
+          "answer_pipeline_ms": 54.45809999946505,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 1009,
+          "tool_output_utf8_bytes": 1764
+        },
+        {
+          "id": "rag-004",
+          "answerability": "answer",
+          "expected_sources": [
+            "retry#policy"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "retry#policy",
+              "scope": "public"
+            },
+            {
+              "source": "rate-limit#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 3.6413000198081136,
+          "answer_pipeline_ms": 4.998599993996322,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 921,
+          "tool_output_utf8_bytes": 1510
+        },
+        {
+          "id": "rag-005",
+          "answerability": "answer",
+          "expected_sources": [
+            "monthly-quota#diagnosis",
+            "quotas#limits"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "retry#policy",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 3.487300011329353,
+          "answer_pipeline_ms": 4.847200005315244,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 933,
+          "tool_output_utf8_bytes": 1522
+        },
+        {
+          "id": "rag-006",
+          "answerability": "clarify",
+          "expected_sources": [
+            "rate-limit#diagnosis",
+            "versions#versions"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "rate-limit#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 4.309699987061322,
+          "answer_pipeline_ms": 5.783800035715103,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 930,
+          "tool_output_utf8_bytes": 1521
+        },
+        {
+          "id": "rag-008",
+          "answerability": "answer",
+          "expected_sources": [
+            "tickets#approval"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "tickets#approval",
+              "scope": "public"
+            },
+            {
+              "source": "roles#access",
+              "scope": "public"
+            },
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 3.792800009250641,
+          "answer_pipeline_ms": 5.634499946609139,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 990,
+          "tool_output_utf8_bytes": 1566
+        },
+        {
+          "id": "rag-009",
+          "answerability": "abstain",
+          "expected_sources": [],
+          "candidate_hit": null,
+          "hit_at_5": null,
+          "selected": [
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            },
+            {
+              "source": "tickets#approval",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": true,
+          "retrieval_ms": 3.3877999521791935,
+          "answer_pipeline_ms": 4.687199951149523,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 987,
+          "tool_output_utf8_bytes": 1582
+        },
+        {
+          "id": "rag-010",
+          "answerability": "clarify",
+          "expected_sources": [
+            "versions#versions",
+            "rate-limit#diagnosis"
+          ],
+          "candidate_hit": null,
+          "hit_at_5": null,
+          "selected": [],
+          "rerank_status": null,
+          "reason": "clarification",
+          "citations": [],
+          "mock_answer_pass": true,
+          "retrieval_ms": null,
+          "answer_pipeline_ms": 1.2797999661415815,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": null,
+          "tool_output_utf8_bytes": null
+        }
+      ],
+      "evidence_bytes_p50": 930,
+      "tool_output_bytes_p50": 1521
+    },
+    "512": {
+      "hit_at_5": 0.7647058823529411,
+      "retrieval_hits": 13,
+      "retrieval_cases": 17,
+      "mock_answer_passes": 9,
+      "mock_answer_cases": 21,
+      "retrieval_ms_p50": 3.9157000137493014,
+      "answer_pipeline_ms_p50": 5.329799954779446,
+      "retrieval_misses": {
+        "after_context_selection": 4
+      },
+      "cases": [
+        {
+          "id": "dev-001",
+          "answerability": "answer",
+          "expected_sources": [
+            "quotas#limits"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "quotas",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "answer",
+          "citations": [
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            }
+          ],
+          "mock_answer_pass": true,
+          "retrieval_ms": 3.95729998126626,
+          "answer_pipeline_ms": 5.37240004632622,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 511,
+          "tool_output_utf8_bytes": 919
+        },
+        {
+          "id": "dev-002",
+          "answerability": "answer",
+          "expected_sources": [
+            "quotas#limits"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "quotas",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 4.24050004221499,
+          "answer_pipeline_ms": 5.559600074775517,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 511,
+          "tool_output_utf8_bytes": 919
+        },
+        {
+          "id": "dev-003",
+          "answerability": "answer",
+          "expected_sources": [
+            "versions#versions"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            },
+            {
+              "source": "versions",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "answer",
+          "citations": [
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            }
+          ],
+          "mock_answer_pass": true,
+          "retrieval_ms": 4.114700015634298,
+          "answer_pipeline_ms": 5.604399950243533,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 482,
+          "tool_output_utf8_bytes": 900
+        },
+        {
+          "id": "dev-004",
+          "answerability": "answer",
+          "expected_sources": [
+            "rate-limit#diagnosis"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "rate-limit#diagnosis",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "answer",
+          "citations": [
+            {
+              "source": "rate-limit#diagnosis",
+              "scope": "public"
+            }
+          ],
+          "mock_answer_pass": true,
+          "retrieval_ms": 4.262999980710447,
+          "answer_pipeline_ms": 5.675199907273054,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 341,
+          "tool_output_utf8_bytes": 602
+        },
+        {
+          "id": "dev-005",
+          "answerability": "answer",
+          "expected_sources": [
+            "monthly-quota#diagnosis"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "answer",
+          "citations": [
+            {
+              "source": "monthly-quota#diagnosis",
+              "scope": "public"
+            }
+          ],
+          "mock_answer_pass": true,
+          "retrieval_ms": 4.391200025565922,
+          "answer_pipeline_ms": 5.949900019913912,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 322,
+          "tool_output_utf8_bytes": 589
+        },
+        {
+          "id": "dev-006",
+          "answerability": "clarify",
+          "expected_sources": [
+            "rate-limit#diagnosis"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": false,
+          "selected": [
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 3.718799911439419,
+          "answer_pipeline_ms": 5.2362000569701195,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 308,
+          "tool_output_utf8_bytes": 558
+        },
+        {
+          "id": "dev-007",
+          "answerability": "clarify",
+          "expected_sources": [
+            "rate-limit#diagnosis"
+          ],
+          "candidate_hit": null,
+          "hit_at_5": null,
+          "selected": [],
+          "rerank_status": null,
+          "reason": "clarification",
+          "citations": [],
+          "mock_answer_pass": true,
+          "retrieval_ms": null,
+          "answer_pipeline_ms": 0.9642000077292323,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": null,
+          "tool_output_utf8_bytes": null
+        },
+        {
+          "id": "dev-008",
+          "answerability": "abstain",
+          "expected_sources": [],
+          "candidate_hit": null,
+          "hit_at_5": null,
+          "selected": [
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "retry",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": true,
+          "retrieval_ms": 3.9157000137493014,
+          "answer_pipeline_ms": 5.192199954763055,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 507,
+          "tool_output_utf8_bytes": 913
+        },
+        {
+          "id": "dev-009",
+          "answerability": "answer",
+          "expected_sources": [
+            "auth#errors"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "auth#errors",
+              "scope": "public"
+            },
+            {
+              "source": "retry",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "answer",
+          "citations": [
+            {
+              "source": "auth#errors",
+              "scope": "public"
+            }
+          ],
+          "mock_answer_pass": true,
+          "retrieval_ms": 3.8036000914871693,
+          "answer_pipeline_ms": 5.22430008277297,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 461,
+          "tool_output_utf8_bytes": 863
+        },
+        {
+          "id": "exact-001",
+          "answerability": "answer",
+          "expected_sources": [
+            "auth#errors"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "auth#errors",
+              "scope": "public"
+            },
+            {
+              "source": "retry",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 4.15890000294894,
+          "answer_pipeline_ms": 5.657400004565716,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 461,
+          "tool_output_utf8_bytes": 863
+        },
+        {
+          "id": "exact-002",
+          "answerability": "answer",
+          "expected_sources": [
+            "versions#versions"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            },
+            {
+              "source": "versions",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 3.52490006480366,
+          "answer_pipeline_ms": 4.9857000121846795,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 482,
+          "tool_output_utf8_bytes": 900
+        },
+        {
+          "id": "exact-003",
+          "answerability": "answer",
+          "expected_sources": [
+            "rate-limit#diagnosis"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": false,
+          "selected": [
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 3.4724000142887235,
+          "answer_pipeline_ms": 4.774000030010939,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 277,
+          "tool_output_utf8_bytes": 533
+        },
+        {
+          "id": "rag-001",
+          "answerability": "answer",
+          "expected_sources": [
+            "quotas#limits"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 3.4690999891608953,
+          "answer_pipeline_ms": 4.7420000191777945,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 308,
+          "tool_output_utf8_bytes": 558
+        },
+        {
+          "id": "rag-002",
+          "answerability": "answer",
+          "expected_sources": [
+            "auth#errors"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "auth#errors",
+              "scope": "public"
+            },
+            {
+              "source": "rate-limit",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 3.903700038790703,
+          "answer_pipeline_ms": 5.507399910129607,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 472,
+          "tool_output_utf8_bytes": 884
+        },
+        {
+          "id": "rag-003",
+          "answerability": "answer",
+          "expected_sources": [
+            "versions#versions"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "versions#versions",
+              "scope": "public"
+            },
+            {
+              "source": "versions",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 3.806099994108081,
+          "answer_pipeline_ms": 5.2649000426754355,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 482,
+          "tool_output_utf8_bytes": 900
+        },
+        {
+          "id": "rag-004",
+          "answerability": "answer",
+          "expected_sources": [
+            "retry#policy"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "retry#policy",
+              "scope": "public"
+            },
+            {
+              "source": "rate-limit",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 3.686400013975799,
+          "answer_pipeline_ms": 5.124600022099912,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 509,
+          "tool_output_utf8_bytes": 923
+        },
+        {
+          "id": "rag-005",
+          "answerability": "answer",
+          "expected_sources": [
+            "monthly-quota#diagnosis",
+            "quotas#limits"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": false,
+          "selected": [
+            {
+              "source": "retry#policy",
+              "scope": "public"
+            },
+            {
+              "source": "monthly-quota",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 4.304100060835481,
+          "answer_pipeline_ms": 5.749100004322827,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 509,
+          "tool_output_utf8_bytes": 929
+        },
+        {
+          "id": "rag-006",
+          "answerability": "clarify",
+          "expected_sources": [
+            "rate-limit#diagnosis",
+            "versions#versions"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": false,
+          "selected": [
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "quotas",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 3.7758999969810247,
+          "answer_pipeline_ms": 5.329799954779446,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 511,
+          "tool_output_utf8_bytes": 919
+        },
+        {
+          "id": "rag-008",
+          "answerability": "answer",
+          "expected_sources": [
+            "tickets#approval"
+          ],
+          "candidate_hit": true,
+          "hit_at_5": true,
+          "selected": [
+            {
+              "source": "tickets#approval",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": false,
+          "retrieval_ms": 3.968500066548586,
+          "answer_pipeline_ms": 5.529999965801835,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 353,
+          "tool_output_utf8_bytes": 607
+        },
+        {
+          "id": "rag-009",
+          "answerability": "abstain",
+          "expected_sources": [],
+          "candidate_hit": null,
+          "hit_at_5": null,
+          "selected": [
+            {
+              "source": "quotas#limits",
+              "scope": "public"
+            },
+            {
+              "source": "quotas",
+              "scope": "public"
+            }
+          ],
+          "rerank_status": "disabled",
+          "reason": "insufficient_evidence",
+          "citations": [],
+          "mock_answer_pass": true,
+          "retrieval_ms": 4.147500032559037,
+          "answer_pipeline_ms": 5.630300031043589,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": 511,
+          "tool_output_utf8_bytes": 919
+        },
+        {
+          "id": "rag-010",
+          "answerability": "clarify",
+          "expected_sources": [
+            "versions#versions",
+            "rate-limit#diagnosis"
+          ],
+          "candidate_hit": null,
+          "hit_at_5": null,
+          "selected": [],
+          "rerank_status": null,
+          "reason": "clarification",
+          "citations": [],
+          "mock_answer_pass": true,
+          "retrieval_ms": null,
+          "answer_pipeline_ms": 0.977699994109571,
+          "prompt_sha256": "e2f56e0bfdf3d6f27e84c1e1091706df49b2fcc86543b19b87893a947eec6def",
+          "tool_schema_sha256": "085a7a1a2739107fab1579d636236948acb982c822b7f9377ef97c0992e5453b",
+          "max_output_tokens": 256,
+          "evidence_utf8_bytes": null,
+          "tool_output_utf8_bytes": null
+        }
+      ],
+      "evidence_bytes_p50": 482,
+      "tool_output_bytes_p50": 900
+    }
+  },
+  "comparisons": {
+    "1024": {
+      "lost_hit_ids": [],
+      "lost_mock_answer_ids": [],
+      "evidence_p50_reduction": 0.35595567867036015,
+      "offline_gate_passed": true
+    },
+    "512": {
+      "lost_hit_ids": [
+        "dev-006",
+        "exact-003",
+        "rag-005",
+        "rag-006"
+      ],
+      "lost_mock_answer_ids": [],
+      "evidence_p50_reduction": 0.6662049861495845,
+      "offline_gate_passed": false
+    }
+  },
+  "live_model_requests": 0,
+  "live_provider_cost_usd": "0",
+  "live_token_usage": null,
+  "production_cost_projection_usd": null,
+  "baseline_revision": "3b117ec3252918a32ae164df6f4d35375d6efda2",
+  "public_corpus_git_tree": "17ac918c88a87926fe5e337c0b6f45801061348c",
+  "date": "2026-12-04",
+  "timezone": "Asia/Shanghai",
+  "repetition": {
+    "non_timing_results_identical": true,
+    "day43_bm25_case_results_match": true,
+    "timing": {
+      "2048": {
+        "retrieval_ms_p50": 3.9786999113857746,
+        "answer_pipeline_ms_p50": 5.404099938459694
+      },
+      "1024": {
+        "retrieval_ms_p50": 4.052900010719895,
+        "answer_pipeline_ms_p50": 5.4064999567344785
+      },
+      "512": {
+        "retrieval_ms_p50": 3.8296999409794807,
+        "answer_pipeline_ms_p50": 5.389399942941964
+      }
+    }
+  },
+  "decision": {
+    "active_budget_utf8_bytes": 2048,
+    "offline_candidate_utf8_bytes": 1024,
+    "rejected_budget_utf8_bytes": 512
+  },
+  "validation": {
+    "offline": {
+      "passed": true,
+      "tests": 133,
+      "unittest_seconds": 57.303,
+      "command": "python scripts/check_offline.py"
+    }
+  }
+}

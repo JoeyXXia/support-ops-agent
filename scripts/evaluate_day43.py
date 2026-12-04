@@ -44,12 +44,13 @@ EXPECTED_REASON = {
 
 
 class AblationExecutor(ToolExecutor):
-    def __init__(self, connection, provider, mode, rerank):
+    def __init__(self, connection, provider, mode, rerank, context_budget):
         super().__init__()
         self.connection = connection
         self.provider = provider
         self.mode = mode
         self.rerank = rerank
+        self.context_budget = context_budget
         self.retrieval = None
 
     async def execute_async(self, name, arguments, *, context):
@@ -66,7 +67,9 @@ class AblationExecutor(ToolExecutor):
             mode=self.mode,
             k=CANDIDATE_DEPTH,
         )
-        selection = build_context(args.question, candidates, rerank=self.rerank)
+        selection = build_context(
+            args.question, candidates, rerank=self.rerank, token_budget=self.context_budget
+        )
         by_id = {row["chunk_id"]: row for row in candidates}
         sources = []
         for picked in selection["sources"]:
@@ -88,6 +91,7 @@ class AblationExecutor(ToolExecutor):
             "selected": [source_label(row) for row in selection["sources"]],
             "by_id": {str(row["chunk_id"]): source_label(row) for row in selection["sources"]},
             "rerank_status": selection["rerank_status"],
+            "evidence_utf8_bytes": selection["utf8_bytes"],
             "ms": (perf_counter() - started) * 1000,
         }
         return ToolResult(tool=name, ok=True, data=SearchDocsResult(sources=sources))
@@ -101,11 +105,16 @@ class PromptRecordingMock(KnowledgeScenarioMock):
     async def generate(self, request):
         system_prompt = request.messages[0].content
         self.prompt_sha256 = sha256(system_prompt.encode("utf-8")).hexdigest()
+        schema = json.dumps(
+            [tool.model_dump(mode="json") for tool in request.tools], sort_keys=True
+        )
+        self.tool_schema_sha256 = sha256(schema.encode("utf-8")).hexdigest()
+        self.max_output_tokens = request.max_output_tokens
         return await super().generate(request)
 
 
-async def run_case(connection, embedding, case, mode, rerank):
-    executor = AblationExecutor(connection, embedding, mode, rerank)
+async def run_case(connection, embedding, case, mode, rerank, *, context_budget=TOKEN_BUDGET):
+    executor = AblationExecutor(connection, embedding, mode, rerank, context_budget)
     provider = PromptRecordingMock(case.question, case.product_version)
     loop = AgentLoop(provider, executor, cost_policy=CostPolicy())
     context = AuthContext(user_id="ablation-fixture", tenant_id=case.tenant_id, role="member")
@@ -114,6 +123,11 @@ async def run_case(connection, embedding, case, mode, rerank):
     elapsed = (perf_counter() - started) * 1000
     retrieval = executor.retrieval
     citations = [retrieval["by_id"][item["chunk_id"]] for item in result.citations]
+    tool_outputs = [
+        len(ToolResult.model_validate(event["result"]).model_dump_json().encode("utf-8"))
+        for event in result.events
+        if event["kind"] == "tool.finished"
+    ]
     candidates = retrieval["candidates"] if retrieval else []
     expected = [{"source": source, "scope": "public"} for source in case.relevant_sources]
     selected = retrieval["selected"] if retrieval else []
@@ -139,10 +153,14 @@ async def run_case(connection, embedding, case, mode, rerank):
         "retrieval_ms": retrieval["ms"] if retrieval else None,
         "answer_pipeline_ms": elapsed,
         "prompt_sha256": provider.prompt_sha256,
+        "tool_schema_sha256": provider.tool_schema_sha256,
+        "max_output_tokens": provider.max_output_tokens,
+        "evidence_utf8_bytes": retrieval["evidence_utf8_bytes"] if retrieval else None,
+        "tool_output_utf8_bytes": sum(tool_outputs) if tool_outputs else None,
     }
 
 
-async def evaluate(connection):
+def load_cases():
     raw = CASES.read_bytes()
     cases = [EvalCase.model_validate_json(line) for line in raw.splitlines() if line.strip()]
     if len({case.id for case in cases}) != len(cases):
@@ -151,6 +169,11 @@ async def evaluate(connection):
     cases = [case for case in cases if case.answerability in EXPECTED_REASON]
     if not cases or not any(case.product_version and case.relevant_sources for case in cases):
         raise ValueError("Development cases must include labeled retrieval examples")
+    return sha256(raw).hexdigest(), cases, unsupported
+
+
+async def evaluate(connection):
+    dataset_digest, cases, unsupported = load_cases()
     embedding = MockEmbedding()
     rows = {name: [] for name, _, _ in VARIANTS}
     for index, case in enumerate(cases):
@@ -163,7 +186,7 @@ async def evaluate(connection):
     return {
         "evaluation": "synthetic_mock_only",
         "dataset": CASES.relative_to(ROOT).as_posix(),
-        "dataset_sha256": sha256(raw).hexdigest(),
+        "dataset_sha256": dataset_digest,
         "excluded_unsupported_case_ids": unsupported,
         "embedding_model": embedding.model,
         "answer_model": "knowledge-mock-v1",
