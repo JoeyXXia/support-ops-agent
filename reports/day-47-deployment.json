@@ -1,0 +1,83 @@
+{
+  "baseline_revision": "53d42404a4d6ab66037bda003237e5f0f0cf5e05",
+  "date": "2026-12-08",
+  "scope": "loopback release candidate with synthetic fixtures",
+  "startup": {
+    "source": "Git ZIP export plus candidate changes with empty Compose volume",
+    "command": "docker compose up --build --wait --wait-timeout 120",
+    "init_exit_code": 0,
+    "public_seed_versions": 8,
+    "healthy_services": [
+      "db",
+      "api",
+      "web"
+    ],
+    "worker_processed_workflows": true,
+    "nginx": "1.30.8",
+    "web_runtime_node_present": false
+  },
+  "checks": {
+    "browser": {
+      "passed": 4,
+      "seconds": 8.5,
+      "scenarios": [
+        "saved citation",
+        "approved ticket",
+        "rejected draft",
+        "SSE reconnect"
+      ]
+    },
+    "offline": {
+      "tests_passed": 133,
+      "unittest_seconds": 60.324
+    },
+    "restart": {
+      "volume_preserved": true,
+      "same_completed_run": true,
+      "identical_ticket_response": true,
+      "reauthenticated": true
+    },
+    "https": {
+      "loopback": true,
+      "temporary_certificate_verified": true,
+      "secure_cookie_authenticated": true,
+      "public_network_verified": false
+    },
+    "image_canary": {
+      "passed": true,
+      "images": [
+        "api",
+        "init",
+        "worker",
+        "web"
+      ],
+      "surfaces": [
+        "application files or static build",
+        "image environment",
+        "layer command history"
+      ],
+      "credential_override_parse_verified": true
+    }
+  },
+  "recording": {
+    "file": "day-47-deployment.webm",
+    "duration_seconds": 118.68,
+    "bytes": 6192329,
+    "frame_dimensions": [
+      1200,
+      800
+    ],
+    "codec": "VP9",
+    "cues_seconds": [
+      0.4,
+      13.1,
+      38.4,
+      56.3,
+      79.5,
+      95.5
+    ]
+  },
+  "first_attempt_issue": "The initial proxy dropped the port from Host. Preserving the entire incoming Host fixed browser login.",
+  "live_model_requests": 0,
+  "public_deployment": "pending host, domain, external network and public certificate"
+}

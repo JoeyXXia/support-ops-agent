@@ -8,7 +8,7 @@
 
 ## 用 Compose 运行本机演示（Day 27）
 
-使用已启动的 Docker Desktop 或 Docker Engine + Compose。新目录只需已跟踪的项目文件，镜像安装锁定的依赖，API 启动时迁移数据库并导入公共合成文档。
+使用已启动的 Docker Desktop 或 Docker Engine + Compose。新目录只需已跟踪的项目文件。一次性 init 服务迁移数据库并导入公共合成文档，随后启动 API、worker 与托管静态前端的 Web 服务。主机部署、HTTPS 和数据卷见 [部署候选版](docs/deployment-candidate.md)。
 
 ```powershell
 docker compose up --build --wait --wait-timeout 120
