@@ -1,9 +1,15 @@
+x-api-build: &api-build
+  context: .
+  dockerfile: apps/api/Dockerfile
+
+x-database-url: &database-url postgresql+psycopg://supportops:${SUPPORTOPS_DB_PASSWORD:-local-compose-db}@db:5432/supportops
+
 services:
   db:
     image: pgvector/pgvector:0.8.7-pg17
     environment:
       POSTGRES_USER: supportops
-      POSTGRES_PASSWORD: local-compose-db
+      POSTGRES_PASSWORD: ${SUPPORTOPS_DB_PASSWORD:-local-compose-db}
       POSTGRES_DB: supportops
     volumes:
       - db-data:/var/lib/postgresql/data
@@ -12,37 +18,39 @@ services:
       interval: 2s
       timeout: 3s
       retries: 30
-  api:
-    build:
-      context: .
-      dockerfile: apps/api/Dockerfile
+  init:
+    build: *api-build
     environment:
-      DATABASE_URL: postgresql+psycopg://supportops:local-compose-db@db:5432/supportops
-      SUPPORTOPS_PERSIST_RUNS: "1"
-      SUPPORTOPS_QUEUE_LIMIT: "${SUPPORTOPS_QUEUE_LIMIT:-64}"
-      SUPPORTOPS_USER_RUN_LIMIT: "${SUPPORTOPS_USER_RUN_LIMIT:-4}"
-      SUPPORTOPS_DEMO_PASSWORDS: '{"user-alpha":"local-alpha-demo","user-beta":"local-beta-demo","support-alpha":"local-alpha-support","support-beta":"local-beta-support"}'
+      DATABASE_URL: *database-url
     depends_on:
       db:
         condition: service_healthy
-    command:
-      - sh
-      - -ec
-      - |
-        alembic upgrade head
-        python -m scripts.seed_demo
-        exec uvicorn apps.api.main:app --host 0.0.0.0 --port 8000 --no-access-log
+    command: ["sh", "-ec", "alembic upgrade head && python -m scripts.seed_demo"]
+    restart: "no"
+  api:
+    build: *api-build
+    environment:
+      DATABASE_URL: *database-url
+      SUPPORTOPS_PERSIST_RUNS: "1"
+      SUPPORTOPS_QUEUE_LIMIT: "${SUPPORTOPS_QUEUE_LIMIT:-64}"
+      SUPPORTOPS_USER_RUN_LIMIT: "${SUPPORTOPS_USER_RUN_LIMIT:-4}"
+      SUPPORTOPS_COOKIE_SECURE: "${SUPPORTOPS_COOKIE_SECURE:-0}"
+      SUPPORTOPS_DEMO_PASSWORDS: '${SUPPORTOPS_DEMO_PASSWORDS:-{"user-alpha":"local-alpha-demo","user-beta":"local-beta-demo","support-alpha":"local-alpha-support","support-beta":"local-beta-support"}}'
+    depends_on:
+      db:
+        condition: service_healthy
+      init:
+        condition: service_completed_successfully
+    command: ["uvicorn", "apps.api.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
       interval: 2s
       timeout: 3s
       retries: 30
   worker:
-    build:
-      context: .
-      dockerfile: apps/api/Dockerfile
+    build: *api-build
     environment:
-      DATABASE_URL: postgresql+psycopg://supportops:local-compose-db@db:5432/supportops
+      DATABASE_URL: *database-url
       SUPPORTOPS_WORKER_CONCURRENCY: "${SUPPORTOPS_WORKER_CONCURRENCY:-2}"
       SUPPORTOPS_RUN_TIMEOUT_SECONDS: "${SUPPORTOPS_RUN_TIMEOUT_SECONDS:-120}"
     depends_on:
@@ -54,15 +62,13 @@ services:
     build:
       context: .
       dockerfile: apps/web/Dockerfile
-    environment:
-      API_PROXY_TARGET: http://api:8000
     ports:
       - "127.0.0.1:${SUPPORTOPS_DEMO_PORT:-5173}:5173"
     depends_on:
       api:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5173/api/health').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      test: ["CMD-SHELL", "wget -qO /dev/null http://127.0.0.1:5173/ && wget -qO /dev/null http://127.0.0.1:5173/api/health"]
       interval: 2s
       timeout: 3s
       retries: 30
