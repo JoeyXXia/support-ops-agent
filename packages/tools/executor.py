@@ -90,6 +90,10 @@ class ToolExecutor:
         # Authenticate the server-supplied principal against the demo membership fixture.
         if not isinstance(context, AuthContext):
             return fail("forbidden", "身份或工作区访问未获授权。")
+        if context.role == "visitor":
+            if name != "search_docs":
+                return fail("forbidden", "访客只能查询公共文档。")
+            return self._search_docs(args, None, fail)
         home = next((t for t in self.tenants if t["id"] == context.tenant_id), None)
         user = (
             next((u for u in home["users"] if u["id"] == context.user_id), None) if home else None
@@ -100,14 +104,8 @@ class ToolExecutor:
             {context.tenant_id} if context.role == "member" else set(context.assigned_tenant_ids)
         )
         if name == "search_docs":
-            from .knowledge import search_docs
-
-            try:
-                scope = context.tenant_id if context.tenant_id in allowed else None
-                return ToolResult(tool=name, ok=True, data=search_docs(args, scope))
-            except ValueError:
-                logger.error("tool.failed tool=%s code=internal_error", name)
-                return fail("internal_error", "文档检索暂不可用。")
+            scope = context.tenant_id if context.tenant_id in allowed else None
+            return self._search_docs(args, scope, fail)
         if name == "get_ticket":
             try:
                 return ToolResult(tool=name, ok=True, data=self._ticket(args, allowed))
@@ -151,6 +149,16 @@ class ToolExecutor:
         except (OSError, ValueError, KeyError, TypeError):
             logger.error("tool.failed tool=%s code=internal_error", name)
             return fail("internal_error", "工具数据暂不可用。")
+
+    @staticmethod
+    def _search_docs(args, scope, fail):
+        from .knowledge import search_docs
+
+        try:
+            return ToolResult(tool="search_docs", ok=True, data=search_docs(args, scope))
+        except ValueError:
+            logger.error("tool.failed tool=search_docs code=internal_error")
+            return fail("internal_error", "文档检索暂不可用。")
 
     def _usage(self, args: WorkspaceArgs, workspace: dict) -> UsageResult:
         plan = self.facts["plans"][workspace["plan"]]

@@ -34,6 +34,7 @@ services:
       SUPPORTOPS_PERSIST_RUNS: "1"
       SUPPORTOPS_QUEUE_LIMIT: "${SUPPORTOPS_QUEUE_LIMIT:-64}"
       SUPPORTOPS_USER_RUN_LIMIT: "${SUPPORTOPS_USER_RUN_LIMIT:-4}"
+      SUPPORTOPS_PUBLIC_DEMO: "${SUPPORTOPS_PUBLIC_DEMO:-0}"
       SUPPORTOPS_COOKIE_SECURE: "${SUPPORTOPS_COOKIE_SECURE:-0}"
       SUPPORTOPS_DEMO_PASSWORDS: '${SUPPORTOPS_DEMO_PASSWORDS:-{"user-alpha":"local-alpha-demo","user-beta":"local-beta-demo","support-alpha":"local-alpha-support","support-beta":"local-beta-support"}}'
     depends_on:

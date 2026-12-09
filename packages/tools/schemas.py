@@ -22,7 +22,7 @@ class AuthContext(StrictModel):
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
     user_id: str = Field(min_length=1)
     tenant_id: str = Field(min_length=1)
-    role: Literal["member", "support"]
+    role: Literal["member", "support", "visitor"]
     assigned_tenant_ids: tuple[str, ...] = ()
 
 

@@ -12,13 +12,21 @@ import type { Run } from "./runEvents";
 import { useEffect, useReducer, useState } from "react";
 import type { FormEvent } from "react";
 
-function Workspace({ route }: { route: Route }) {
+function Workspace({
+  route,
+  visitor = false,
+}: {
+  route: Route;
+  visitor?: boolean;
+}) {
   const [question, setQuestion] = useState(
-    "CloudDesk ws-alpha升级后一直返回429，帮我排查原因。",
+    visitor
+      ? "starter配额是多少？"
+      : "CloudDesk ws-alpha升级后一直返回429，帮我排查原因。",
   );
   const [ticketDraft, setTicketDraft] = useState(false);
-  const [knowledge, setKnowledge] = useState(false);
-  const [version, setVersion] = useState("");
+  const [knowledge, setKnowledge] = useState(visitor);
+  const [version, setVersion] = useState(visitor ? "2.0" : "");
   const [view, dispatch] = useReducer(runReducer, initialView);
   const { run, error } = view;
   const setRun = (value: Run | null) =>
@@ -187,7 +195,7 @@ function Workspace({ route }: { route: Route }) {
     cancelled: "已取消",
   };
   if (route.kind === "history") return <HistoryPage />;
-  if (route.kind === "ticket") return <TicketPage id={route.id} />;
+  if (route.kind === "ticket" && !visitor) return <TicketPage id={route.id} />;
   if (route.kind === "invalid")
     return (
       <main>
@@ -199,7 +207,9 @@ function Workspace({ route }: { route: Route }) {
     <main>
       <header>
         <span className="brand">SupportOps Agent</span>
-        <span className="badge">本地 mock</span>
+        <span className="badge">
+          {visitor ? "实跑 · Mock 模型" : "本地 mock"}
+        </span>
       </header>
       <Navigation />
       {route.kind === "compose" && (
@@ -221,28 +231,32 @@ function Workspace({ route }: { route: Route }) {
                 : "当前为固定 ws-alpha 场景的确定性 mock。"}
             </p>
             <form onSubmit={submit}>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={knowledge}
-                  onChange={(event) => {
-                    setKnowledge(event.target.checked);
-                    setTicketDraft(false);
-                  }}
-                />
-                使用文档引用演示
-              </label>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={ticketDraft}
-                  onChange={(event) => {
-                    setTicketDraft(event.target.checked);
-                    setKnowledge(false);
-                  }}
-                />
-                生成待审核工单草稿（需启用持久化模式）
-              </label>
+              {!visitor && (
+                <>
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={knowledge}
+                      onChange={(event) => {
+                        setKnowledge(event.target.checked);
+                        setTicketDraft(false);
+                      }}
+                    />
+                    使用文档引用演示
+                  </label>
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={ticketDraft}
+                      onChange={(event) => {
+                        setTicketDraft(event.target.checked);
+                        setKnowledge(false);
+                      }}
+                    />
+                    生成待审核工单草稿（需启用持久化模式）
+                  </label>
+                </>
+              )}
               {knowledge && (
                 <label>
                   产品版本
@@ -426,6 +440,8 @@ export function App() {
   }, []);
 
   const [principal, setPrincipal] = useState<Principal | null>(null);
+  const [publicDemo, setPublicDemo] = useState<boolean | null>(null);
+  const [replay, setReplay] = useState(false);
   const [loading, setLoading] = useState(true);
   const [username, setUsername] = useState("user-alpha");
   const [password, setPassword] = useState("");
@@ -438,9 +454,15 @@ export function App() {
   }, []);
   useEffect(() => {
     let active = true;
-    api<Principal>("/session")
-      .then((p) => {
-        if (active) setPrincipal(p);
+    Promise.all([
+      api<{ public_demo: boolean }>("/demo"),
+      api<Principal>("/session").catch(() => null),
+    ])
+      .then(([config, principal]) => {
+        if (active) {
+          setPublicDemo(config.public_demo);
+          setPrincipal(principal);
+        }
       })
       .catch(() => {})
       .finally(() => {
@@ -469,6 +491,18 @@ export function App() {
       setPending(false);
     }
   }
+  async function joinDemo() {
+    setPending(true);
+    setError("");
+    try {
+      setPrincipal(await api<Principal>("/demo/session", { method: "POST" }));
+      window.location.hash = "";
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "访客会话创建失败。");
+    } finally {
+      setPending(false);
+    }
+  }
   async function logout() {
     setPending(true);
     setError("");
@@ -485,6 +519,37 @@ export function App() {
     return (
       <main>
         <p>读取会话…</p>
+      </main>
+    );
+  if (publicDemo === null)
+    return (
+      <main>
+        <p role="alert">无法读取演示设置，请刷新后重试。</p>
+      </main>
+    );
+  if (publicDemo && replay)
+    return (
+      <main>
+        <h1>回放 · 固定样例</h1>
+        <p>问题：Starter 套餐的 API 配额是多少？</p>
+        <p>合成公共文档给出的额度是每分钟 60 次、每月 10,000 次。</p>
+        <p>来源：套餐与额度，产品 2.0。回放使用预先记录的内容。</p>
+        <button onClick={() => setReplay(false)}>返回实跑</button>
+      </main>
+    );
+  if (publicDemo && !principal)
+    return (
+      <main>
+        <h1>SupportOps Agent 访客演示</h1>
+        <p>
+          实跑使用 Mock 模型查询公共文档。每个访客空间有效 20 分钟，可发起 3
+          次运行。
+        </p>
+        <button onClick={joinDemo} disabled={pending}>
+          开始访客会话
+        </button>
+        <button onClick={() => setReplay(true)}>查看回放</button>
+        {error && <p role="alert">{error}</p>}
       </main>
     );
   if (!principal)
@@ -532,7 +597,12 @@ export function App() {
         </button>
         {error && <p role="alert">{error}</p>}
       </div>
-      <Workspace key={principal.user_id + hash} route={parseRoute(hash)} />
+      {publicDemo && <button onClick={() => setReplay(true)}>查看回放</button>}
+      <Workspace
+        key={principal.user_id + hash}
+        route={parseRoute(hash)}
+        visitor={principal.role === "visitor"}
+      />
     </>
   );
 }

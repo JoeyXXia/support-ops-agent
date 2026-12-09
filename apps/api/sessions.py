@@ -7,13 +7,33 @@ import os
 import secrets
 import time
 from collections import deque
+from dataclasses import dataclass, field
 from pathlib import Path
+from uuid import uuid4
 
 from fastapi import HTTPException
 
 from packages.tools.schemas import AuthContext
 
 COOKIE = "supportops_session"
+VISITOR_TTL = 1200
+VISITOR_RUNS = 3
+VISITOR_REQUESTS_PER_MINUTE = 60
+VISITOR_JOINS_PER_MINUTE = 12
+
+
+@dataclass
+class Visitor:
+    requests: deque = field(default_factory=deque)
+    runs: int = 0
+
+
+def rate_check(attempts, now, limit, detail):
+    while attempts and attempts[0] <= now - 60:
+        attempts.popleft()
+    if len(attempts) >= limit:
+        raise HTTPException(429, detail, headers={"Retry-After": "60"})
+    attempts.append(now)
 
 
 class Sessions:
@@ -21,6 +41,8 @@ class Sessions:
         self.clock, self.ttl = clock, ttl
         self.tokens = {}
         self.attempts = deque()
+        self.visitor_joins = deque()
+        self.visitors = {}
         self.subjects = {}
         root = Path(__file__).resolve().parents[2]
         for tenant in json.loads((root / "data/demo/tenants.json").read_text(encoding="utf-8")):
@@ -57,14 +79,51 @@ class Sessions:
 
     def issue(self, user_id):
         """Trusted server operation; HTTP callers must first authenticate."""
+        return self._issue(self.subjects[user_id], self.ttl)
+
+    def _issue(self, subject, ttl):
         now = self.clock()
-        self.tokens = {k: v for k, v in self.tokens.items() if v[1] > now}
+        for key, (_, expiry) in list(self.tokens.items()):
+            if expiry <= now:
+                self.tokens.pop(key)
+                self.visitors.pop(key, None)
         if len(self.tokens) >= 1024:
             raise HTTPException(503, "会话已满，请稍后重试。")
-        subject = self.subjects[user_id]
         token = secrets.token_urlsafe(32)
-        self.tokens[self._key(token)] = (subject, now + self.ttl)
+        self.tokens[self._key(token)] = (subject, now + ttl)
         return token
+
+    def join_visitor(self, existing):
+        key = self._key(existing or "")
+        if key in self.visitors and self.tokens[key][1] > self.clock():
+            return existing
+        rate_check(
+            self.visitor_joins, self.clock(), VISITOR_JOINS_PER_MINUTE, "访客创建过快，请稍后再试。"
+        )
+        space = f"visitor-{uuid4()}"
+        token = self._issue(
+            AuthContext(user_id=space, tenant_id=space, role="visitor"), VISITOR_TTL
+        )
+        self.visitors[self._key(token)] = Visitor()
+        return token
+
+    def visitor_request(self, token):
+        visitor = self.visitors[self._key(token)]
+        rate_check(
+            visitor.requests,
+            self.clock(),
+            VISITOR_REQUESTS_PER_MINUTE,
+            "请求过于频繁，请稍后再试。",
+        )
+        return visitor
+
+    def active_visitors(self):
+        now = self.clock()
+        return {
+            subject.user_id
+            for subject, expiry in self.tokens.values()
+            if subject.role == "visitor" and expiry > now
+        }
 
     def login(self, username, password):
         if not self.passwords:
@@ -86,8 +145,11 @@ class Sessions:
         saved = self.tokens.get(key)
         if saved is None or saved[1] <= self.clock():
             self.tokens.pop(key, None)
+            self.visitors.pop(key, None)
             raise HTTPException(401, "请登录，或重新登录已过期的会话。")
         return saved[0]
 
     def revoke(self, token):
-        self.tokens.pop(self._key(token or ""), None)
+        key = self._key(token or "")
+        self.tokens.pop(key, None)
+        self.visitors.pop(key, None)

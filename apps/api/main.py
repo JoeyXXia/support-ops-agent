@@ -15,7 +15,7 @@ from packages.agent.trace import REQUEST_ID, configure_trace_logging, run_scope,
 from .memory import conversation_for
 from .memory import router as memory_router
 from .runs import RunInput, RunStore
-from .sessions import COOKIE, Sessions
+from .sessions import COOKIE, VISITOR_RUNS, VISITOR_TTL, Sessions
 
 
 @asynccontextmanager
@@ -26,6 +26,7 @@ async def lifespan(app):
 
     load_dotenv(Path(__file__).resolve().parents[2] / ".env.local", override=False)
     configure_trace_logging()
+    app.state.public_demo = os.getenv("SUPPORTOPS_PUBLIC_DEMO") == "1"
     app.state.sessions = Sessions()
     app.state.subject_stores = {}
     app.state.conversations = ConversationStore()
@@ -67,6 +68,12 @@ async def health() -> HealthResponse:
 
 @app.post("/runs", status_code=202)
 async def create_run(body: RunInput, request: Request):
+    visitor = getattr(request.state, "visitor", None)
+    if visitor is not None:
+        if not body.knowledge or body.ticket_draft or body.conversation_id:
+            raise HTTPException(403, "访客只能运行公共文档问答。")
+        if visitor.runs >= VISITOR_RUNS:
+            raise HTTPException(429, "本访客会话的运行额度已用完，可查看回放。")
     if body.ticket_draft and body.knowledge:
         raise HTTPException(status_code=422, detail="请选择一种演示模式。")
     conversation = None
@@ -88,6 +95,8 @@ async def create_run(body: RunInput, request: Request):
         raise capacity_error(error) from None
     except OverflowError:
         raise HTTPException(status_code=503, detail="演示运行已满，请稍后重试。") from None
+    if visitor is not None:
+        visitor.runs += 1
     if conversation is not None:
         conversation.append(body.question, record["id"])
     return record
@@ -232,9 +241,16 @@ async def reject(approval_id: UUID, body: ApprovalInput, request: Request):
 
 @app.middleware("http")
 async def authenticate(request: Request, call_next):
-    public = request.url.path == "/health" or (
-        request.url.path == "/session" and request.method == "POST"
-    )
+    path, method = request.url.path, request.method
+    public_demo = request.app.state.public_demo
+    if public_demo and path == "/session" and method == "POST":
+        return JSONResponse(status_code=404, content={"detail": "入口不存在。"})
+    public = (path, method) in {
+        ("/health", "GET"),
+        ("/demo", "GET"),
+        ("/session", "POST"),
+        ("/demo/session", "POST"),
+    }
     if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
         origin = request.headers.get("origin")
         if origin:
@@ -249,12 +265,23 @@ async def authenticate(request: Request, call_next):
                 )
     if not public:
         try:
-            context = request.app.state.sessions.resolve(request.cookies.get(COOKIE))
+            token = request.cookies.get(COOKIE)
+            context = request.app.state.sessions.resolve(token)
+            if context.role == "visitor":
+                allowed = (path, method) in {
+                    ("/session", "GET"),
+                    ("/session", "DELETE"),
+                    ("/runs", "GET"),
+                    ("/runs", "POST"),
+                }
+                if not allowed and not (method == "GET" and path.startswith("/runs/")):
+                    raise HTTPException(404, "入口不存在。")
+                request.state.visitor = request.app.state.sessions.visitor_request(token)
         except HTTPException as error:
             return JSONResponse(
                 {"detail": error.detail},
                 status_code=error.status_code,
-                headers={"Cache-Control": "no-store"},
+                headers={"Cache-Control": "no-store", **(error.headers or {})},
             )
         request.state.context = context
         base = request.app.state.runs
@@ -300,15 +327,43 @@ async def login(body: LoginInput, request: Request, response: Response):
     sessions = request.app.state.sessions
     token = sessions.login(body.username, body.password)
     sessions.revoke(request.cookies.get(COOKIE))
+    set_session_cookie(response, token, sessions.ttl)
+    return sessions.resolve(token).model_dump(mode="json")
+
+
+def set_session_cookie(response, token, ttl):
     response.set_cookie(
         COOKIE,
         token,
-        max_age=3600,
+        max_age=ttl,
         httponly=True,
         samesite="strict",
         secure=os.getenv("SUPPORTOPS_COOKIE_SECURE") == "1",
         path="/",
     )
+
+
+@app.get("/demo")
+async def demo_config(request: Request):
+    return {"public_demo": request.app.state.public_demo}
+
+
+@app.post("/demo/session")
+async def start_demo_session(request: Request, response: Response):
+    if not request.app.state.public_demo:
+        raise HTTPException(404, "入口不存在。")
+    sessions = request.app.state.sessions
+    existing = request.cookies.get(COOKIE)
+    token = sessions.join_visitor(existing)
+    if token != existing:
+        sessions.revoke(existing)
+        set_session_cookie(response, token, VISITOR_TTL)
+    active = sessions.active_visitors()
+    stores = request.app.state.subject_stores
+    for user_id, store in list(stores.items()):
+        if store.context.role == "visitor" and user_id not in active:
+            stores.pop(user_id)
+            await store.close()
     return sessions.resolve(token).model_dump(mode="json")
 
 
