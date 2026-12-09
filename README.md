@@ -31,6 +31,8 @@ npm --prefix apps/web run test:e2e
 
 自定义端口时给浏览器测试设置 `SUPPORTOPS_E2E_URL`，如 `http://127.0.0.1:5274`。停止用 `docker compose down`，它保留演示数据卷。单独的真实模型冒烟沿用 `python scripts/model_smoke.py --live`，使用已授权的本地 OpenAI 凭据并可能计费。Compose、浏览器测试和 CI 使用确定性 mock。详见 [Day27 开发日志](docs/devlog/2026-11-19-day-27.md)。
 
+访客模式、公开回放以及备份和版本回滚见 [演示隔离与恢复](docs/demo-recovery.md)。
+
 ## 快速启动（Windows PowerShell）
 
 前置条件：Python 3.12+、Node.js 22.12+、npm、Git。本文的命令均从项目根目录执行，前后端分别使用一个终端。

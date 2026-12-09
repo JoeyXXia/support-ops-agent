@@ -1,0 +1,54 @@
+{
+  "baseline_revision": "3292e983d434aa05cf8f47e02fc17462ba9dd2c4",
+  "date": "2026-12-09",
+  "scope": "localhost Compose with synthetic data and mock models",
+  "checks": {
+    "visitor_browser": {
+      "passed": 1,
+      "runner_seconds": 3,
+      "isolated_browsers": 2,
+      "foreign_run_status": 404,
+      "foreign_events_status": 404,
+      "foreign_citation_status": 404,
+      "seed_login_status": 404,
+      "exhausted_status": 429,
+      "other_session_still_accepted": true,
+      "replay_visible": true
+    },
+    "private_browser": {
+      "passed": 4,
+      "runner_seconds": 9
+    },
+    "session_unit": {
+      "window_requests": 60,
+      "ttl_seconds": 1200,
+      "rate_rejected": true,
+      "expired_session_rejected": true
+    },
+    "postgresql": {
+      "passed": 63,
+      "seconds": 81.346
+    },
+    "backup": {
+      "pg_dump_bytes": 95355,
+      "restored_into_separate_database": true,
+      "full_row_digest_matches": {
+        "agent_runs": 9,
+        "tickets": 3,
+        "approvals": 4
+      }
+    },
+    "rollback": {
+      "commit": "3292e983d434aa05cf8f47e02fc17462ba9dd2c4",
+      "migration": "0010_run_event_replay",
+      "same_volume": true,
+      "same_completed_run_and_ticket": true
+    },
+    "offline": {
+      "tests_passed": 134,
+      "unittest_seconds": 65.012
+    }
+  },
+  "live_model_requests": 0,
+  "public_host_verified": false
+}
