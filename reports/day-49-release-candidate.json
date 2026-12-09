@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-09",
+  "baseline_revision": "614b8288a146ab2169567bf71dae00b2b0c833dc",
+  "candidate_tag": "v1.0.0-rc.1",
+  "source": "Git export with fresh Compose project and empty PostgreSQL named volume",
+  "public_demo": false,
+  "browser": "Chromium fresh Playwright contexts",
+  "port": 5499,
+  "init_exit_code": 0,
+  "seeded_public_document_versions": 8,
+  "browser_seconds": 8.264,
+  "expected": 4,
+  "passed": 4,
+  "failed": 0,
+  "flaky": 0,
+  "scenarios": [
+    {
+      "id": "citation",
+      "ms": 1067,
+      "passed": true
+    },
+    {
+      "id": "approval",
+      "ms": 1076,
+      "passed": true
+    },
+    {
+      "id": "rejection",
+      "ms": 1076,
+      "passed": true
+    },
+    {
+      "id": "sse_reconnect",
+      "ms": 4015,
+      "passed": true
+    }
+  ],
+  "database_approvals": {
+    "executed": 2,
+    "rejected": 1
+  },
+  "live_model_requests": 0,
+  "external_user_feedback": "not collected",
+  "public_https_verified": false,
+  "frozen_final_set_run": false
+}
