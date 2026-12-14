@@ -1,0 +1,39 @@
+{
+  "baseline": "c288d42eacb6f4176d8dd295286d2a742dc94eb2",
+  "environment": "isolated local Compose, synthetic data, deterministic mock",
+  "video": {
+    "duration": 184.44,
+    "width": 1280,
+    "height": 800,
+    "bytes": 9763113,
+    "framesChecked": 9
+  },
+  "gif": {
+    "bytes": 634960,
+    "width": 640,
+    "height": 400,
+    "frames": 24,
+    "durationSeconds": 6.0
+  },
+  "screenshots": [
+    "citation",
+    "approval",
+    "trace"
+  ],
+  "chapters": {
+    "opening": 0.6,
+    "trace": 13.1,
+    "citation": 29.3,
+    "approval": 51.8,
+    "ticket": 74.1,
+    "disconnect": 91.3,
+    "recovered": 111.4,
+    "denied": 134.7,
+    "evaluation": 158.8
+  },
+  "citationVersion": "2.0",
+  "ticketCreated": true,
+  "recoveryRunCount": 1,
+  "crossTenantStatus": 404,
+  "liveModelRequests": 0
+}

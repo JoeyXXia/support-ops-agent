@@ -2,9 +2,9 @@
 
 为虚构 SaaS CloudDesk 提供可追溯的技术支持。它用版本匹配的文档和工作区数据解释故障，用户可以打开答案引用，并决定是否批准创建工单。
 
-[两分钟 Demo](reports/day-47-deployment.webm) · [快速启动](#快速启动) · [架构说明](docs/architecture.md) · [English overview](#english-overview)
+[完整 Demo](docs/product-demo.md) · [快速启动](#快速启动) · [架构说明](docs/architecture.md) · [English overview](#english-overview)
 
-![本地演示中打开产品 2.0 的配额引用](reports/day-51-citation.gif)
+![本地演示中打开产品 2.0 的配额引用](reports/day-52-citation.gif)
 
 <a id="用-compose-运行本机演示day-27"></a>
 
@@ -44,7 +44,7 @@ docker compose up --build --wait --wait-timeout 120
 ## 路线图与文档
 
 - 当前候选发布为 `v1.0.0-rc.1`，冻结首轮结果已归档。[GitHub 预发行版](https://github.com/JoeyXXia/support-ops-agent/releases/tag/v1.0.0-rc.1) · [冻结评测日志](docs/devlog/2026-12-10-day-50.md)
-- 计划中的交付包括完整演示素材、项目复盘与正式版本验收。公网验收需要目标主机和域名。[56 天计划](doc/planning/SupportOps-Agent-56天每日计划.md)
+- 计划中的交付包括项目复盘与正式版本验收。公网验收需要目标主机和域名。[56 天计划](doc/planning/SupportOps-Agent-56天每日计划.md)
 <a id="day-40-用量成本与缓存"></a>
 
 - 各里程碑的实现、命令和故障记录可按开发日定位。[实施记录索引](docs/implementation-notes.md) · [开发日志](docs/devlog) · [Day 40 用量、成本与缓存](docs/implementation-notes.md#day-40-用量成本与缓存)
